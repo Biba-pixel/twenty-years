@@ -158,13 +158,61 @@ body.joining header{display:none}body.joining .wrap{max-width:600px;padding-bott
 #jStatus{font-size:14px;display:flex;gap:6px 14px;flex-wrap:wrap}#jMsg{font-size:15px;margin-top:6px}#jMsg code{display:block;font-size:15px;background:var(--bg);border-radius:8px;padding:8px;margin-top:4px;word-break:break-all}
 #jSend{width:100%;font-size:18px;padding:13px;margin-top:8px;border-radius:12px}
 </style>
+<style>
+/* section colours: the same four on the phone page and in the team cards */
+.s-life{--sec:#1d6fd0}.s-shares{--sec:#b8500e}.s-rules{--sec:#0a7d63}.s-moments{--sec:#6a4ce2}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes tick{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+button{transition:background .15s,border-color .15s,transform .1s}button:active:not(:disabled){transform:scale(.97)}
+.card{box-shadow:0 1px 2px rgba(20,36,31,.05)}
+/* team cards */
+.blk h4{display:inline-block;background:var(--sec);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;margin-top:6px}
+.blk .seg button[aria-pressed="true"],.blk .step button{background:var(--sec);border-color:var(--sec);color:#fff}
+.cols3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+/* play */
+.meter div i{transition:none}
+#event .hl{display:flex;gap:10px;align-items:baseline}#event .hl::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none;transform:translateY(-1px)}
+#event .hl.good::before{background:var(--accent)}#event .hl.bad::before{background:var(--warn)}
+#event.anim .hl,#event.anim .sum{animation:rise .45s both}#event.anim .hl:nth-of-type(2){animation-delay:.12s}#event.anim .hl:nth-of-type(3){animation-delay:.24s}#event.anim .hl:nth-of-type(n+4){animation-delay:.36s}#event.anim .sum{animation-delay:.3s}
+.yr.in{animation:rise .45s both}#decide.pop{animation:pop .3s both}
+#final.reveal{animation:pop .45s both}#final.reveal .tile{animation:rise .5s both}
+#final.reveal .tile:nth-child(1){animation-delay:.15s}#final.reveal .tile:nth-child(2){animation-delay:.45s}#final.reveal .tile:nth-child(3){animation-delay:.75s}#final.reveal .tile:nth-child(4){animation-delay:1.05s}#final.reveal .tile:nth-child(5){animation-delay:1.35s}
+#final .tile:first-child{background:var(--ink);color:var(--bg)}#final .tile:first-child .muted{color:var(--bg)}
+#toast{animation:pop .3s both}
+/* phone page */
+body.joining{background:var(--bg)}
+#jProg{position:sticky;top:0;z-index:9;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--bg);padding:8px 0;margin:8px 0 0}
+#jProg button{border:2px solid var(--sec);background:var(--surface);color:var(--ink);border-radius:12px;padding:7px 4px;font-size:13px;line-height:1.2}
+#jProg button b{display:block;font-size:11px;font-weight:600;opacity:.8}#jProg button.done{background:var(--sec);color:#fff}
+.namecard{background:var(--ink);color:var(--bg);border-radius:18px;padding:16px;margin-top:12px}.namecard .jlabel{margin:0 0 6px;color:var(--bg)}.namecard p{margin:10px 0 0;font-size:14px;opacity:.9}
+#jName{color:var(--ink)}
+.sec{background:color-mix(in srgb,var(--sec) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--sec) 35%,var(--surface));border-radius:18px;margin-top:18px;overflow:hidden;scroll-margin-top:64px}
+#join .sec>header{display:flex;gap:12px;align-items:center;background:var(--sec);color:#fff;padding:14px 16px}
+#join .sec>header h2{font-size:19px;margin:0;color:#fff}#join .sec>header p{margin:2px 0 0;font-size:14px;opacity:.95}
+.badge{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--sec);display:grid;place-items:center;font:700 19px var(--display);flex:none}
+.sec .jq{padding:0 14px;margin-top:14px}.sec .jq:last-child{padding-bottom:16px}
+.jo{background:var(--surface);border:2px solid color-mix(in srgb,var(--sec) 30%,var(--surface));display:flex;justify-content:space-between;gap:10px;align-items:center}
+.jo[aria-pressed="true"]{background:var(--sec);color:#fff;border-color:var(--sec)}.jo[aria-pressed="true"]::after{content:"\2713";font-weight:700}
+.jq.miss .jt{color:var(--warn)}.jq.miss .jo,.jq.miss .js{border-color:var(--warn)}
+.js{border:2px solid color-mix(in srgb,var(--sec) 30%,var(--surface))}.js .step button{background:var(--sec);border-color:var(--sec);color:#fff}
+.pips{display:flex;gap:8px;align-items:center;padding:14px 14px 0;font-weight:700}.pips i{width:24px;height:24px;border-radius:50%;border:2px solid var(--sec);transition:background .2s}.pips i.on{background:var(--sec)}.pips span{margin-left:6px}
+.jbar{box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+.jmeter{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:14px;font-weight:600}.jtrack{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.jtrack i{display:block;height:100%;width:0;background:var(--accent);border-radius:5px;transition:width .3s,background .3s}.jtrack i.over{background:var(--warn)}
+#jStatus{margin-top:4px}
+#jDone{position:fixed;inset:0;z-index:40;background:var(--accent);color:var(--on-accent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;animation:pop .3s both}
+#jDone .ok{width:110px;height:110px;border-radius:50%;background:var(--on-accent);color:var(--accent);display:grid;place-items:center;font-size:64px;font-weight:700;animation:tick .5s .1s both}
+#jDone h2{font-size:30px}#jDone p{font-size:18px;margin:0;max-width:340px}#jDone code{background:rgba(0,0,0,.18);border-radius:10px;padding:8px 12px;font-size:14px;word-break:break-all}
+#jDone button{background:transparent;color:var(--on-accent);border:2px solid var(--on-accent);font-size:16px;padding:10px 20px;border-radius:12px}
+</style>
 <section id="join" class="view">
  <h1>Your team's plan</h1>
- <p class="muted" style="margin:4px 0 12px">Twenty years in twenty minutes</p>
- <p id="jStory" class="story"></p>
- <label class="jlabel" for="jName">Team name</label><input id="jName" type="text" maxlength="24" autocomplete="off" placeholder="Choose a team name">
+ <p class="muted" style="margin:4px 0 0">Twenty years in twenty minutes</p>
+ <div class="namecard"><label class="jlabel" for="jName">Team name</label><input id="jName" type="text" maxlength="24" autocomplete="off" placeholder="Choose a team name"><p id="jStory"></p></div>
+ <nav id="jProg" aria-label="Steps"></nav>
  <div id="jForm"></div>
- <div class="jbar"><div><div id="jStatus" class="num"></div><div id="jMsg" role="status"></div><button id="jSend" class="primary">Send to the big screen</button></div></div>
+ <div class="jbar"><div><div class="jmeter"><div class="jtrack"><i id="jBillFill"></i></div><span id="jBills" class="num"></span></div><div id="jStatus" class="num"></div><div id="jMsg" role="status"></div><button id="jSend" class="primary">Send to the big screen</button></div></div>
+ <div id="jDone" hidden><div class="ok">&#10003;</div><h2>Sent!</h2><p id="jDoneText"></p><code id="jDoneCode"></code><button id="jBack">Change our answers</button></div>
 </section>
 <div id="overlay" hidden><button id="closeQr">Close</button><h2>Scan to join with your team</h2><div id="bigQrBox"></div><div class="joinUrl" id="bigUrl" style="background:#f1f5f3"></div></div>
 <div id="toast" role="status" hidden></div>
@@ -2698,7 +2746,7 @@ if (typeof document !== 'undefined') (function () {
     document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === v));
     document.querySelectorAll('nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     if (jm) { stop(); joinView(jm[1]); return; }
-    listen(); if (v === 'run') draw(); else { stop(); teamsView(); } }
+    listen(); if (v === 'run') draw('intro'); else { stop(); teamsView(); } }
   addEventListener('hashchange', route);
 
   // ---------- teams ----------
@@ -2710,9 +2758,9 @@ if (typeof document !== 'undefined') (function () {
       return '<details class="card team" data-i="' + i + '" style="--c:var(' + COLORS[i] + ')"' + (openTeam === i ? ' open' : '') + '><summary><b>' + esc(t.name) + '</b><span class="small">' +
         '<span class="' + (bills > pay ? 'bad' : 'muted') + '">Bills ' + money(bills) + ' of ' + money(pay) + ' a month' + (bills > pay ? ' (will borrow)' : '') + '</span> · <span class="' + (sum === 6 ? 'muted' : 'bad') + '">' + sum + ' of 6 shares' + (sum === 6 ? '' : ' (will be scaled)') + '</span> · <span class="muted">' + done + ' of 7 moments decided' + (done < 7 ? ', the rest asked live' : '') + '</span></span></summary>' +
         '<div class="edit"><div class="row" style="justify-content:flex-start"><input type="text" id="name' + i + '" data-i="' + i + '" value="' + esc(t.name) + '" aria-label="Team name"><button data-rm="' + i + '"' + (state.teams.length < 2 ? ' disabled' : '') + '>Remove this team</button></div><div class="cols3">' +
-        '<div><h4>Life</h4>' + LIFE.map(k => choice(t, i, k)).join('') + '</div>' +
-        '<div><h4>Shares</h4>' + SHARE.map(([k, l]) => '<div class="row"><span>' + l + '</span><span class="step"><button data-i="' + i + '" data-k="' + k + '" data-d="-1" aria-label="Less ' + l + '">-</button><span class="num">' + t.shares[k] + '</span><button data-i="' + i + '" data-k="' + k + '" data-d="1" aria-label="More ' + l + '">+</button></span></div>').join('') + '<h4>Money rules</h4>' + RULES.map(k => choice(t, i, k)).join('') + '</div>' +
-        '<div><h4>Seven moments</h4>' + DLIST.map(d => '<div class="row dec"><span>' + esc(d.t) + ' <span class="muted small">at ' + (20 + d.year) + '</span></span>' + seg(i, 'live:' + d.key, [['A', d.a, d.q], ['B', d.b, d.q], ['', 'Ask live', 'Ask the team during the game']], t.live[d.key] || '') + '</div>').join('') + '</div></div></div></details>'; }).join('');
+        '<div class="blk s-life"><h4>Life</h4>' + LIFE.map(k => choice(t, i, k)).join('') + '</div>' +
+        '<div class="blk s-shares"><h4>Shares</h4>' + SHARE.map(([k, l]) => '<div class="row"><span>' + l + '</span><span class="step"><button data-i="' + i + '" data-k="' + k + '" data-d="-1" aria-label="Less ' + l + '">-</button><span class="num">' + t.shares[k] + '</span><button data-i="' + i + '" data-k="' + k + '" data-d="1" aria-label="More ' + l + '">+</button></span></div>').join('') + '</div><div class="blk s-rules"><h4>Money rules</h4>' + RULES.map(k => choice(t, i, k)).join('') + '</div>' +
+        '<div class="blk s-moments"><h4>Seven moments</h4>' + DLIST.map(d => '<div class="row dec"><span>' + esc(d.t) + ' <span class="muted small">at ' + (20 + d.year) + '</span></span>' + seg(i, 'live:' + d.key, [['A', d.a, d.q], ['B', d.b, d.q], ['', 'Ask live', 'Ask the team during the game']], t.live[d.key] || '') + '</div>').join('') + '</div></div></div></details>'; }).join('');
   }
   function changed(i, replay) { if (state.example) { state.example = false; state.prog = state.prog.map(() => 0); } if (replay && i != null) state.prog[i] = 0; save(); }
   $('teamList').addEventListener('toggle', e => { const d = e.target.closest('details.team'); if (!d) return; const i = +d.dataset.i; if (d.open) openTeam = i; else if (openTeam === i) openTeam = -1; }, true);
@@ -2771,83 +2819,110 @@ if (typeof document !== 'undefined') (function () {
   // ---------- play, one team at a time ----------
   const team = () => state.teams[state.cur], pending = () => { if (state.cur === 'all') return null; const d = DECISIONS[state.prog[state.cur] + 1]; return d && !team().live[d.key] ? d : null; };
   function stop() { clearInterval(timer); timer = null; $('playBtn').textContent = 'Play'; }
-  function step() { const i = state.cur; if (i === 'all' || state.prog[i] >= 20 || pending()) { stop(); draw(); return; } state.prog[i]++; save(); draw(); if (state.prog[i] >= 20 || pending()) stop(); }
+  function step() { const i = state.cur; if (i === 'all' || state.prog[i] >= 20 || pending()) { stop(); draw(); return; } state.prog[i]++; save(); draw('step'); if (state.prog[i] >= 20 || pending()) stop(); }
   function play() { if (state.cur === 'all' || state.prog[state.cur] >= 20) return; $('playBtn').textContent = 'Pause'; step(); if (state.prog[state.cur] < 20 && !pending()) { clearInterval(timer); timer = setInterval(step, +$('speed').value || 2000); } else stop(); }
   $('playBtn').onclick = () => timer ? stop() : play();
   $('stepBtn').onclick = () => { stop(); step(); };
   $('resetBtn').onclick = () => { stop(); state.prog[state.cur] = 0; save(); draw(); };
   $('speed').onchange = () => { if (timer) { clearInterval(timer); timer = setInterval(step, +$('speed').value); } };
-  $('teamTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stop(); state.cur = b.dataset.cur === 'all' ? 'all' : +b.dataset.cur; hoverYear = null; save(); draw(); });
+  $('teamTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stop(); state.cur = b.dataset.cur === 'all' ? 'all' : +b.dataset.cur; hoverYear = null; save(); draw('intro'); });
   $('decide').addEventListener('click', e => { const b = e.target.closest('button[data-o]'); if (!b) return; team().live[b.dataset.key] = b.dataset.o; save(); play(); });
-  $('final').addEventListener('click', e => { const b = e.target.closest('button[data-next]'); if (!b) return; state.cur = b.dataset.next === 'all' ? 'all' : +b.dataset.next; save(); draw(); scrollTo({ top: 0 }); });
+  $('final').addEventListener('click', e => { const b = e.target.closest('button[data-next]'); if (!b) return; state.cur = b.dataset.next === 'all' ? 'all' : +b.dataset.next; save(); draw('intro'); scrollTo({ top: 0, behavior: 'smooth' }); });
 
-  function draw() {
+  // ---------- drawing: render() rebuilds the text for the current state, paint() draws one frame of the chart and the scores ----------
+  let S = [], disp = 0, allFrac = 1, raf = 0, scoreFor = null, finalFor = null, stepped = false;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, STEPS = [500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000];
+  const ease = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const tone = n => /borrowed|Debt:|Lost the job|fell|short|breaks down|bank stops|less than|Did not help/.test(n) ? ' bad' : /passed|bonus|paid off|rose|is full|finished|Bought a home|Bought a share|keeps paying|insurance pays/.test(n) ? ' good' : '';
+  function tween(set, from, to, dur) { cancelAnimationFrame(raf); if (reduce || dur <= 0 || from === to) { set(to); paint(); return; }
+    const t0 = performance.now(), tick = now => { const p = Math.min(1, (now - t0) / dur); set(from + (to - from) * ease(p)); paint(); if (p < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }
+  function countUp(el, to, dur, delay) { if (reduce) { el.textContent = money(to); return; } el.textContent = '0';
+    const t0 = performance.now() + delay, tick = now => { const p = Math.max(0, Math.min(1, (now - t0) / dur)); el.textContent = money(to * (1 - Math.pow(1 - p, 3))); if (p < 1 && el.isConnected) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+  function draw(mode) {   // mode 'step': animate the new year; 'intro': draw the line in from age 20; otherwise show at once
+    stepped = mode === 'step'; render(mode); stepped = false;
+    if (state.cur === 'all') { if (mode === 'intro') tween(v => allFrac = v, 0, 1, 1400); else { cancelAnimationFrame(raf); allFrac = 1; paint(); } return; }
+    const target = state.prog[state.cur];
+    if (mode === 'step') tween(v => disp = v, Math.min(disp, target), target, Math.min(900, (+$('speed').value || 2000) * 0.6));
+    else if (mode === 'intro' && target > 0) tween(v => disp = v, 0, target, 1100);
+    else { cancelAnimationFrame(raf); disp = target; paint(); } }
+
+  function render(mode) {
     if (state.cur !== 'all' && !state.teams[state.cur]) state.cur = 0;
-    const all = state.cur === 'all', sims = state.teams.map((t, i) => simulate(t, state.prog[i]));
-    const shown = all ? sims.map((_, i) => i).filter(i => state.prog[i] > 0) : [state.cur], Y = all ? Math.max(...state.prog) : state.prog[state.cur];
+    const all = state.cur === 'all'; S = state.teams.map((t, i) => simulate(t, state.prog[i]));
     document.querySelectorAll('[data-mode]').forEach(el => el.hidden = el.dataset.mode !== (all ? 'all' : 'team'));
     $('stage').classList.toggle('wide', all); $('exTag2').hidden = !state.example;
     $('teamTabs').innerHTML = state.teams.map((t, i) => '<button data-cur="' + i + '" aria-pressed="' + (state.cur === i) + '" style="--c:var(' + COLORS[i] + ')"><span class="chip"></span>' + esc(t.name) + ' <small>' + (state.prog[i] >= 20 ? 'played' : state.prog[i] ? 'age ' + (20 + state.prog[i]) : 'not played') + '</small></button>').join('') + '<button data-cur="all" aria-pressed="' + all + '">All teams</button>';
-
-    // chart
-    const cv = $('chart'), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
-    cv.width = W * dpr; cv.height = H * dpr; const c = cv.getContext('2d'); c.scale(dpr, dpr);
-    const ink = css('--ink'), muted = css('--muted'), line = css('--line'), surf = css('--surface'), L = 64, R = all ? 160 : 96, T = 34, B = 34; geo = { L, R };
-    let lo = 0, hi = 1000; shown.forEach(i => sims[i].rows.forEach(r => { lo = Math.min(lo, r.net); hi = Math.max(hi, r.net); }));
-    const stepV = [500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000].find(v => (hi - lo) / v <= 6) || 1e6; hi = Math.ceil(hi / stepV) * stepV; lo = Math.floor(lo / stepV) * stepV;
-    const x = y => L + (W - L - R) * y / 20, yv = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
-    c.font = '13px ' + css('--body'); c.textBaseline = 'middle';
-    for (let v = lo; v <= hi; v += stepV) { c.strokeStyle = v === 0 ? muted : line; c.lineWidth = 1; c.beginPath(); c.moveTo(L, yv(v)); c.lineTo(W - R, yv(v)); c.stroke(); c.fillStyle = muted; c.textAlign = 'right'; c.fillText(money(v), L - 8, yv(v)); }
-    c.textAlign = 'center'; for (let a = 0; a <= 20; a += 5) c.fillText('Age ' + (20 + a), x(a), H - 12);
-    for (const y in SHORT) if (+y <= Y) { c.strokeStyle = muted; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(x(+y), T - 6); c.lineTo(x(+y), H - B); c.stroke(); c.setLineDash([]); c.fillStyle = muted; c.fillText(SHORT[y], x(+y), T - 18); }
-    if (hoverYear != null && hoverYear <= Y) { c.strokeStyle = ink; c.lineWidth = 1; c.beginPath(); c.moveTo(x(hoverYear), T); c.lineTo(x(hoverYear), H - B); c.stroke(); }
-    const ends = [];
-    shown.forEach(i => { const rows = sims[i].rows, last = rows[rows.length - 1], col = css(COLORS[i]); c.strokeStyle = col; c.lineWidth = all ? 2.5 : 3.5; c.lineJoin = 'round'; c.beginPath(); rows.forEach((r, k) => k ? c.lineTo(x(r.year), yv(r.net)) : c.moveTo(x(0), yv(r.net))); c.stroke();
-      c.fillStyle = col; c.strokeStyle = surf; c.lineWidth = 2; c.beginPath(); c.arc(x(last.year), yv(last.net), all ? 6 : 7, 0, 6.3); c.fill(); c.stroke(); ends.push({ i, x: x(last.year), y: yv(last.net), v: last.net }); });
-    ends.sort((p, q) => p.y - q.y); for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 18 && Math.abs(ends[k].x - ends[k - 1].x) < 150) ends[k].y = ends[k - 1].y + 18;   // keep end labels apart
-    c.textAlign = 'left'; c.fillStyle = ink; ends.forEach(e => { c.font = '600 ' + (all ? 13 : 16) + 'px ' + css('--body'); c.fillText((all ? state.teams[e.i].name.slice(0, 13) + '  ' : '') + money(e.v), e.x + 13, e.y); });
-
-    // tooltip
-    const tip = $('tip');
-    if (hoverYear == null || hoverYear > Y) tip.style.display = 'none';
-    else { tip.innerHTML = '<b>Age ' + (20 + hoverYear) + '</b>' + (all ? shown.filter(i => state.prog[i] >= hoverYear).map(i => '<div class="num"><span class="chip" style="--c:var(' + COLORS[i] + ')"></span> ' + esc(state.teams[i].name) + ': ' + money(sims[i].rows[hoverYear].net) + '</div>').join('')
-        : '<div class="num">Net worth ' + money(sims[state.cur].rows[hoverYear].net) + '</div>' + sims[state.cur].rows[hoverYear].notes.map(n => '<div class="muted">' + esc(n) + '</div>').join(''));
-      tip.style.display = 'block'; tip.style.left = Math.max(0, Math.min(x(hoverYear) + 12, W - 240)) + 'px'; tip.style.top = '40px'; }
-
-    if (all) {
-      $('ageLbl').textContent = 'All teams'; $('yearLbl').textContent = shown.length ? 'net worth, age 20 to 40' : '';
-      $('event').innerHTML = '<div class="hl">' + (shown.length < state.teams.length ? (shown.length ? 'Showing the teams that have played so far.' : 'No team has played yet. Pick a team above and press Play.') : 'Same salary, same twenty years, same surprises. The only difference is what each team chose.') + '</div>';
-      $('cmp').innerHTML = '<tr><th>Team</th><th>Played to</th><th>Net worth</th><th>Family and friends</th><th>Enjoyment</th><th>Growth</th><th>Security</th><th>Given away</th></tr>' + sims.map((s, i) => { const r = s.rows[s.rows.length - 1], m = r.meters;
+    $('event').classList.toggle('anim', stepped || mode === 'intro');
+    if (all) { const n = S.filter((_, i) => state.prog[i] > 0).length;
+      $('ageLbl').textContent = 'All teams'; $('yearLbl').textContent = n ? 'net worth, age 20 to 40' : '';
+      $('event').innerHTML = '<div class="hl">' + (n < state.teams.length ? (n ? 'Showing the teams that have played so far.' : 'No team has played yet. Pick a team above and press Play.') : 'Same salary, same twenty years, same surprises. The only difference is what each team chose.') + '</div>';
+      $('cmp').innerHTML = '<tr><th>Team</th><th>Played to</th><th>Net worth</th><th>Family and friends</th><th>Enjoyment</th><th>Growth</th><th>Security</th><th>Given away</th></tr>' + S.map((s, i) => { const r = s.rows[s.rows.length - 1], m = r.meters;
         return '<tr><td><span class="chip" style="--c:var(' + COLORS[i] + ')"></span> <b>' + esc(state.teams[i].name) + '</b></td>' + (state.prog[i] ? '<td>age ' + (20 + state.prog[i]) + '</td><td class="num"><b>' + money(r.net) + '</b></td>' + Object.values(m).map(v => '<td class="num">' + Math.round(v) + '</td>').join('') + '<td class="num">' + money(s.tot.given) + '</td>' : '<td>not played</td><td></td><td></td><td></td><td></td><td></td><td></td>') + '</tr>'; }).join('');
-      return;
-    }
-    const i = state.cur, s = sims[i], r = s.rows[Y], d = pending(), col = 'style="--c:var(' + COLORS[i] + ')"';
+      return; }
+    const i = state.cur, s = S[i], Y = state.prog[i], r = s.rows[Y], d = pending(), col = 'style="--c:var(' + COLORS[i] + ')"', key = i + ':' + team().name;
     const sumLine = w => w.year ? 'Earned ' + money(w.income) + ' · bills ' + money(w.must) + ' · spent by choice ' + money(w.spent) + ' · saved ' + money(w.saved) : '';
     $('ageLbl').textContent = 'Age ' + (20 + Y); $('yearLbl').textContent = Y ? 'year ' + Y + ' of 20' : 'the start';
     $('playBtn').disabled = Y >= 20 || !!d; $('stepBtn').disabled = Y >= 20 || !!d;
-    $('score').innerHTML = '<h3 ' + col + '><span class="chip"></span>' + esc(team().name) + '</h3><div class="lbl">Net worth</div><div class="big num">' + money(r.net) + '</div>' +
-      '<div class="muted small num">' + (team().cushion === 'A' ? 'Emergency fund ' + money(r.cushion) + ' · ' : '') + 'Savings ' + money(r.invest) + (r.house ? ' · Home ' + money(r.house) : '') + (r.biz ? ' · Business 6,000' : '') + (r.debt > 0.5 ? ' · <span class="bad">Debt ' + money(r.debt) + '</span>' : '') + '</div>' +
-      Object.entries(r.meters).map(([k, v]) => '<div class="meter" ' + col + '><span>' + k + '</span><div><i style="width:' + v + '%"></i></div><span class="num">' + Math.round(v) + '</span></div>').join('') +
-      '<div class="lbl num">Salary ' + money(r.salary / 12) + ' a month</div>';
+    if (scoreFor !== key || !$('netBig')) { scoreFor = key;   // the score panel is built once per team; paint() fills in the moving numbers
+      $('score').innerHTML = '<h3 ' + col + '><span class="chip"></span>' + esc(team().name) + '</h3><div class="lbl">Net worth</div><div class="big num" id="netBig"></div><div class="muted small num" id="netParts"></div>' +
+        Object.keys(r.meters).map((k, n) => '<div class="meter" ' + col + '><span>' + k + '</span><div><i id="mf' + n + '"></i></div><span class="num" id="mv' + n + '"></span></div>').join('') + '<div class="lbl num" id="salLbl"></div>'; }
+    $('netParts').innerHTML = (team().cushion === 'A' ? 'Emergency fund ' + money(r.cushion) + ' · ' : '') + 'Savings ' + money(r.invest) + (r.house ? ' · Home ' + money(r.house) : '') + (r.biz ? ' · Business 6,000' : '') + (r.debt > 0.5 ? ' · <span class="bad">Debt ' + money(r.debt) + '</span>' : '');
+    $('salLbl').textContent = 'Salary ' + money(r.salary / 12) + ' a month';
     $('event').innerHTML = '<h3>' + (Y ? 'Age ' + (20 + Y) + ': what happened' : 'Age 20') + '</h3>' + (Y === 0 ? '<div class="hl">' + esc(r.notes[0]) + '</div><div class="sum muted">Press Play to run the twenty years, or Next year to go one year at a time.</div>'
-      : (r.notes.length ? r.notes.map(n => '<div class="hl">' + esc(n) + '</div>').join('') : '<div class="hl muted">A quiet year: the salary grows a little and life goes on.</div>') + '<div class="sum muted num">' + sumLine(r) + '</div>');
-    $('decide').hidden = !d;
+      : r.notes.map(n => '<div class="hl' + tone(n) + '">' + esc(n) + '</div>').join('') + '<div class="sum muted num">' + sumLine(r) + '</div>');
+    $('decide').hidden = !d; $('decide').classList.toggle('pop', !!d);
     if (d) $('decide').innerHTML = '<h3>Decision at age ' + (21 + Y) + '</h3><p>' + esc(d.q) + '</p><button class="primary" data-key="' + d.key + '" data-o="A">' + esc(d.a) + '</button><button data-key="' + d.key + '" data-o="B">' + esc(d.b) + '</button>' + (d.need ? '<div class="muted" style="margin-top:8px">You need ' + money(d.need) + ' saved. You have ' + money(r.cushion + r.invest) + '.</div>' : '');
     $('final').hidden = Y < 20;
-    if (Y >= 20) { const n = state.teams.length, next = Array.from({ length: n - 1 }, (_, k) => (i + k + 1) % n).find(k => state.prog[k] < 20), m = r.meters; $('final').style.setProperty('--c', 'var(' + COLORS[i] + ')');
-      $('final').innerHTML = '<h2>' + esc(team().name) + ' at 40</h2><div class="tiles"><div class="tile"><b class="num">' + money(r.net) + '</b>Final net worth</div>' + Object.entries(m).map(([k, v]) => '<div class="tile"><b class="num">' + Math.round(v) + '</b>' + k + ' <span class="muted">out of 100</span></div>').join('') + '</div>' +
+    if (Y >= 20) { const n = state.teams.length, next = Array.from({ length: n - 1 }, (_, k) => (i + k + 1) % n).find(k => state.prog[k] < 20), m = r.meters, fresh = stepped || finalFor !== key; finalFor = key;
+      $('final').style.setProperty('--c', 'var(' + COLORS[i] + ')'); $('final').classList.toggle('reveal', fresh);
+      $('final').innerHTML = '<h2>' + esc(team().name) + ' at 40</h2><div class="tiles"><div class="tile"><b class="num" data-to="' + Math.round(r.net) + '">' + money(r.net) + '</b><span class="muted">Final net worth</span></div>' + Object.entries(m).map(([k, v]) => '<div class="tile"><b class="num" data-to="' + Math.round(v) + '">' + Math.round(v) + '</b>' + k + ' <span class="muted">out of 100</span></div>').join('') + '</div>' +
         '<p class="num">Earned in 20 years: <b>' + money(s.tot.earned) + '</b> · Earned by savings: <b>' + money(s.tot.gain) + '</b> · Paid in interest on debt: <b>' + money(s.tot.interest) + '</b> · Given away: <b>' + money(s.tot.given) + '</b> · Salary at 40: <b>' + money(r.salary / 12) + '</b> a month</p>' +
-        (next != null ? '<button class="primary" data-next="' + next + '">Next team: ' + esc(state.teams[next].name) + '</button>' : '<button class="primary" data-next="all">Compare all teams</button>'); }
-    $('years').innerHTML = s.rows.slice().reverse().map(w => '<div class="yr' + (w.year === Y ? ' now' : '') + '"><b>Age ' + (20 + w.year) + '</b><div>' + (w.notes.length ? w.notes.map(n => '<div>' + esc(n) + '</div>').join('') : '<div class="muted">A quiet year.</div>') + '</div><span class="num"><b>' + money(w.net) + '</b></span></div>').join('');
+        (next != null ? '<button class="primary" data-next="' + next + '">Next team: ' + esc(state.teams[next].name) + '</button>' : '<button class="primary" data-next="all">Compare all teams</button>');
+      if (fresh) $('final').querySelectorAll('.tile b').forEach((el, n) => countUp(el, +el.dataset.to, 1100, 150 + n * 300)); }
+    else if (finalFor === key) finalFor = null;
+    $('years').innerHTML = s.rows.slice().reverse().map(w => '<div class="yr' + (w.year === Y ? ' now' + (stepped ? ' in' : '') : '') + '"><b>Age ' + (20 + w.year) + '</b><div>' + w.notes.map(n => '<div>' + esc(n) + '</div>').join('') + '</div><span class="num"><b>' + money(w.net) + '</b></span></div>').join('');
     $('tbl').innerHTML = '<tr><th>Age</th><th>Earned</th><th>Bills</th><th>Spent by choice</th><th>Saved</th><th>Net worth</th></tr>' + s.rows.slice().reverse().map(w => '<tr><td>' + (20 + w.year) + '</td>' + (w.year ? '<td class="num">' + money(w.income) + '</td><td class="num">' + money(w.must) + '</td><td class="num">' + money(w.spent) + '</td><td class="num">' + money(w.saved) + '</td>' : '<td></td><td></td><td></td><td></td>') + '<td class="num">' + money(w.net) + '</td></tr>').join('');
   }
-  $('chart').addEventListener('pointermove', e => { const r = e.target.getBoundingClientRect(), y = Math.round((e.clientX - r.left - geo.L) / (r.width - geo.L - geo.R) * 20), h = y >= 0 && y <= 20 ? y : null; if (h !== hoverYear) { hoverYear = h; draw(); } });
-  $('chart').addEventListener('pointerleave', () => { hoverYear = null; draw(); });
-  addEventListener('resize', () => { if (location.hash === '#run') draw(); });
-  new MutationObserver(() => { if (location.hash === '#run') draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  function paint() {
+    const all = state.cur === 'all', cv = $('chart'), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W || !S.length || (!all && !S[state.cur])) return;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+    const shown = all ? S.map((_, i) => i).filter(i => state.prog[i] > 0) : [state.cur], yf = i => all ? allFrac * state.prog[i] : Math.min(disp, state.prog[i]);
+    const rowAt = (i, y) => { const rows = S[i].rows, k = Math.min(Math.floor(y), rows.length - 1); return [rows[k], rows[Math.min(k + 1, rows.length - 1)], y - k]; };
+    const netAt = (i, y) => { const [p, q, g] = rowAt(i, y); return p.net + (q.net - p.net) * g; };
+    const rangeTo = k => { let lo = 0, hi = 1000; shown.forEach(i => S[i].rows.slice(0, all ? 99 : k + 1).forEach(r => { lo = Math.min(lo, r.net); hi = Math.max(hi, r.net); })); const st = STEPS.find(v => (hi - lo) / v <= 6) || 1e6; return [Math.floor(lo / st) * st, Math.ceil(hi / st) * st, st]; };
+    const Ynow = all ? allFrac * Math.max(0, ...state.prog) : yf(state.cur), k0 = Math.floor(all ? 20 : Ynow), g0 = all ? 0 : Ynow - k0, A = rangeTo(k0), Z = g0 > 0 ? rangeTo(k0 + 1) : A;
+    const lo = A[0] + (Z[0] - A[0]) * g0, hi = A[1] + (Z[1] - A[1]) * g0, stepV = Z[2];   // the axis glides to its new range while a year plays
+    const ink = css('--ink'), muted = css('--muted'), line = css('--line'), surf = css('--surface'), L = 64, R = all ? 160 : 96, T = 34, B = 34; geo = { L, R };
+    const x = y => L + (W - L - R) * y / 20, yv = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+    c.font = '13px ' + css('--body'); c.textBaseline = 'middle';
+    for (let v = Math.ceil(lo / stepV - 1e-9) * stepV; v <= hi + 1e-6; v += stepV) { c.strokeStyle = v === 0 ? muted : line; c.lineWidth = 1; c.beginPath(); c.moveTo(L, yv(v)); c.lineTo(W - R, yv(v)); c.stroke(); c.fillStyle = muted; c.textAlign = 'right'; c.fillText(money(v), L - 8, yv(v)); }
+    c.textAlign = 'center'; for (let a = 0; a <= 20; a += 5) { c.fillStyle = muted; c.fillText('Age ' + (20 + a), x(a), H - 12); }
+    for (const y in SHORT) if (+y <= Ynow + 1e-6) { c.strokeStyle = muted; c.lineWidth = 1; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(x(+y), T - 6); c.lineTo(x(+y), H - B); c.stroke(); c.setLineDash([]); c.fillStyle = muted; c.fillText(SHORT[y], x(+y), T - 18); }
+    const hov = hoverYear != null && hoverYear <= Ynow ? hoverYear : null;
+    if (hov != null) { c.strokeStyle = ink; c.lineWidth = 1; c.beginPath(); c.moveTo(x(hov), T); c.lineTo(x(hov), H - B); c.stroke(); }
+    const ends = [];
+    shown.forEach(i => { const rows = S[i].rows, Yi = yf(i), k = Math.min(Math.floor(Yi), rows.length - 1), v = netAt(i, Yi), col = css(COLORS[i]);
+      c.strokeStyle = col; c.lineWidth = all ? 2.5 : 3.5; c.lineJoin = 'round'; c.lineCap = 'round'; c.beginPath(); c.moveTo(x(0), yv(rows[0].net)); for (let n = 1; n <= k; n++) c.lineTo(x(n), yv(rows[n].net)); c.lineTo(x(Yi), yv(v)); c.stroke();
+      c.fillStyle = col; c.strokeStyle = surf; c.lineWidth = 2; c.beginPath(); c.arc(x(Yi), yv(v), all ? 6 : 7, 0, 6.3); c.fill(); c.stroke(); ends.push({ i, x: x(Yi), y: yv(v), v }); });
+    ends.sort((p, q) => p.y - q.y); for (let n = 1; n < ends.length; n++) if (ends[n].y - ends[n - 1].y < 18 && Math.abs(ends[n].x - ends[n - 1].x) < 150) ends[n].y = ends[n - 1].y + 18;   // keep end labels apart
+    c.textAlign = 'left'; c.fillStyle = ink; ends.forEach(e => { c.font = '600 ' + (all ? 13 : 16) + 'px ' + css('--body'); c.fillText((all ? state.teams[e.i].name.slice(0, 13) + '  ' : '') + money(e.v), e.x + 13, e.y); });
+    const tip = $('tip');
+    if (hov == null) tip.style.display = 'none';
+    else { tip.innerHTML = '<b>Age ' + (20 + hov) + '</b>' + (all ? shown.filter(i => state.prog[i] >= hov).map(i => '<div class="num"><span class="chip" style="--c:var(' + COLORS[i] + ')"></span> ' + esc(state.teams[i].name) + ': ' + money(S[i].rows[hov].net) + '</div>').join('')
+        : '<div class="num">Net worth ' + money(S[state.cur].rows[hov].net) + '</div>' + S[state.cur].rows[hov].notes.map(n => '<div class="muted">' + esc(n) + '</div>').join(''));
+      tip.style.display = 'block'; tip.style.left = Math.max(0, Math.min(x(hov) + 12, W - 240)) + 'px'; tip.style.top = '40px'; }
+    if (!all && $('netBig')) { const [p, q, g] = rowAt(state.cur, yf(state.cur)); $('netBig').textContent = money(p.net + (q.net - p.net) * g);   // the numbers count with the line instead of jumping
+      Object.keys(p.meters).forEach((name, n) => { const v = p.meters[name] + (q.meters[name] - p.meters[name]) * g; $('mf' + n).style.width = v + '%'; $('mv' + n).textContent = Math.round(v); }); }
+  }
+  $('chart').addEventListener('pointermove', e => { const r = e.target.getBoundingClientRect(), y = Math.round((e.clientX - r.left - geo.L) / (r.width - geo.L - geo.R) * 20), h = y >= 0 && y <= 20 ? y : null; if (h !== hoverYear) { hoverYear = h; paint(); } });
+  $('chart').addEventListener('pointerleave', () => { hoverYear = null; paint(); });
+  addEventListener('resize', () => { if (location.hash === '#run') paint(); });
+  new MutationObserver(() => { if (location.hash === '#run') paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   // ---------- teams joining from phones ----------
-  const joinUrl = () => location.href.split('#')[0] + '#join=' + live.session;
+  const joinUrl = () => location.href.split(/[?#]/)[0] + '#join=' + live.session;
   const clock = t => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   const qrSvg = text => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); };
   function liveView() { if (!live) return; const url = joinUrl();
@@ -2879,24 +2954,33 @@ if (typeof document !== 'undefined') (function () {
 
   // ---------- the phone page ----------
   let J = null;
+  const SECS = [['life', 'Life', 'Choose your life', 'Prices are per month. You earn 1,000.'], ['shares', 'Shares', 'Split what is left into 6 shares', 'Give out exactly 6 shares.'], ['rules', 'Rules', 'Set three money rules', 'How your savings will behave.'], ['moments', 'Moments', 'Seven moments in your future', 'Decide now. Leave one empty and the game asks you live.']];
   function joinView(session) {
     if (J && J.session === session) return;
     const key = 'ty20.draft.' + session, saved = store.get(key), a = saved && saved.shares && saved.live ? saved : { name: '', shares: { fun: 0, skills: 0, save: 0, people: 0, give: 0 }, live: {} }; a.key = a.key || 'p' + newId();
-    J = { session, a, sent: 0 }; $('jStory').textContent = 'You are 20 and you just got your first job. You earn 1,000 a month. Food and transport already take 200 a month. Whatever does not fit in your salary is borrowed at 18% a year. Answer together as a team, then press Send.'; $('jName').value = a.name;
-    const q = (k, title, opts) => '<div class="jq" data-q="' + k + '"><div class="jt">' + esc(title) + '</div>' + opts.map(([o, text]) => '<button class="jo" data-k="' + k + '" data-o="' + o + '" aria-pressed="false">' + esc(text) + '</button>').join('') + '</div>';
+    J = { session, a, sent: 0 }; $('jStory').textContent = 'You are 20 and you just got your first job. You earn 1,000 a month. Food and transport already take 200. Whatever does not fit in your salary is borrowed at 18% a year. Answer together, then press Send.'; $('jName').value = a.name;
+    const q = (k, title, opts) => '<div class="jq" data-q="' + k + '"><div class="jt">' + esc(title) + '</div>' + opts.map(([o, text]) => '<button class="jo" data-k="' + k + '" data-o="' + o + '" aria-pressed="false"><span>' + esc(text) + '</span></button>').join('') + '</div>';
     const ch = k => q(k, CHOICES[k][1], CHOICES[k][2].map(o => [o[0], o.slice(3)]));
-    $('jForm').innerHTML = '<h2>Step 1: choose your life</h2><p class="muted">Prices are per month. You earn 1,000.</p>' + LIFE.map(ch).join('') +
-      '<h2>Step 2: split what is left into 6 shares</h2><p class="muted">Give out exactly 6 shares.</p><div class="jq" data-q="shares">' + SHARE.map(([k, l]) => '<div class="js"><span><b>' + l + '</b><small>' + esc(k === 'save' ? 'money you keep or invest' : SHARES[k].replace(/^[^(]*\(|\)$/g, '')) + '</small></span><span class="step"><button data-s="' + k + '" data-d="-1" aria-label="Less ' + l + '">-</button><span class="num" id="js_' + k + '">0</span><button data-s="' + k + '" data-d="1" aria-label="More ' + l + '">+</button></span></div>').join('') + '</div>' +
-      '<h2>Step 3: your three money rules</h2>' + RULES.map(ch).join('') +
-      '<h2>Step 4: seven moments in your future</h2><p class="muted">Decide now. Leave one empty and the game will ask you live.</p>' + DLIST.map(d => q('live:' + d.key, 'At ' + (20 + d.year) + ': ' + d.q, [['A', d.a], ['B', d.b]])).join('');
+    const sec = (n, body) => '<section class="sec s-' + SECS[n][0] + '" id="jsec' + n + '"><header><span class="badge">' + (n + 1) + '</span><div><h2>' + SECS[n][2] + '</h2><p>' + SECS[n][3] + '</p></div></header>' + body + '</section>';
+    $('jProg').innerHTML = SECS.map((x, n) => '<button class="s-' + x[0] + '" data-go="' + n + '">' + (n + 1) + '. ' + x[1] + '<b id="jp' + n + '"></b></button>').join('');
+    $('jForm').innerHTML = sec(0, LIFE.map(ch).join('')) +
+      sec(1, '<div class="pips" id="jPips">' + '<i></i>'.repeat(6) + '<span id="jLeft"></span></div><div class="jq" data-q="shares">' + SHARE.map(([k, l]) => '<div class="js"><span><b>' + l + '</b><small>' + esc(k === 'save' ? 'money you keep or invest' : SHARES[k].replace(/^[^(]*\(|\)$/g, '')) + '</small></span><span class="step"><button data-s="' + k + '" data-d="-1" aria-label="Less ' + l + '">-</button><span class="num" id="js_' + k + '">0</span><button data-s="' + k + '" data-d="1" aria-label="More ' + l + '">+</button></span></div>').join('') + '</div>') +
+      sec(2, RULES.map(ch).join('')) + sec(3, DLIST.map(d => q('live:' + d.key, 'At ' + (20 + d.year) + ': ' + d.q, [['A', d.a], ['B', d.b]])).join(''));
     jRefresh();
   }
   function jRefresh() { const a = J.a, sum = SHARE.reduce((n, [k]) => n + a.shares[k], 0), pay = a.side === 'A' ? 1200 : 1000;
     const bills = Math.round((2400 + (COST.home[a.home] || 0) + (COST.food[a.food] || 0) + (COST.phone[a.phone] || 0) + (a.car === 'A' ? 3600 : 0) + (a.insure === 'A' ? 420 : 0) + (a.study === 'A' ? 1500 : 0)) / 12);
     document.querySelectorAll('#jForm .jo').forEach(b => { const k = b.dataset.k; b.setAttribute('aria-pressed', (k.startsWith('live:') ? a.live[k.slice(5)] : a[k]) === b.dataset.o); });
     SHARE.forEach(([k]) => $('js_' + k).textContent = a.shares[k]);
-    $('jStatus').innerHTML = '<span class="' + (bills > pay ? 'bad' : '') + '">Bills ' + money(bills) + ' of ' + money(pay) + ' a month' + (bills > pay ? ': borrowing ' + money(bills - pay) : '') + '</span><span class="' + (sum === 6 ? '' : 'bad') + '">Shares ' + sum + ' of 6</span>';
+    document.querySelectorAll('#jPips i').forEach((el, n) => el.classList.toggle('on', n < sum)); $('jLeft').textContent = sum === 6 ? 'All 6 given out' : (6 - sum) + ' left to give';
+    const life = LIFE.filter(k => a[k]).length, rules = RULES.filter(k => a[k]).length, mom = DLIST.filter(d => a.live[d.key]).length;
+    [[life, 7], [sum, 6], [rules, 3], [mom, 7]].forEach(([n, of], i) => { $('jp' + i).textContent = n + ' of ' + of; $('jp' + i).parentNode.classList.toggle('done', n === of); });
+    $('jBillFill').style.width = Math.min(100, bills / pay * 100) + '%'; $('jBillFill').classList.toggle('over', bills > pay);
+    $('jBills').innerHTML = '<span class="' + (bills > pay ? 'bad' : '') + '">Bills ' + money(bills) + ' of ' + money(pay) + '</span>';
+    $('jStatus').innerHTML = bills > pay ? '<span class="bad">Borrowing ' + money(bills - pay) + ' a month at 18%</span>' : '<span class="muted">' + money(pay - bills) + ' a month left for your shares</span>';
     store.set('ty20.draft.' + J.session, a); }
+  $('jProg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) $('jsec' + b.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('jBack').onclick = () => { $('jDone').hidden = true; };
   $('jName').addEventListener('input', e => { if (!J) return; J.a.name = e.target.value; store.set('ty20.draft.' + J.session, J.a); });
   $('jForm').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !J) return; const a = J.a;
     if (b.dataset.s) { const sum = SHARE.reduce((n, [k]) => n + a.shares[k], 0), d = +b.dataset.d; if (d > 0 && sum >= 6) return; a.shares[b.dataset.s] = Math.max(0, Math.min(6, a.shares[b.dataset.s] + d)); }
@@ -2913,8 +2997,8 @@ if (typeof document !== 'undefined') (function () {
     btn.disabled = true; btn.textContent = 'Sending...'; let ok = false;
     try { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000); const r = await fetch(gameUrl(J.session) + '/' + a.key + '.json', { method: 'PUT', body: JSON.stringify({ code, at: { '.sv': 'timestamp' } }), signal: ctl.signal }); clearTimeout(t); ok = r.ok; } catch (e) {}
     btn.disabled = false; btn.textContent = 'Send again';
-    $('jMsg').innerHTML = ok ? '<b>Sent at ' + clock(Date.now()) + '.</b> Look at the big screen: your team should be there. You can change answers and send again.<code>' + esc(code) + '</code>'
-      : '<span class="bad">Could not send. Check the internet and press Send again, or read this code to the leader:</span><code>' + esc(code) + '</code>'; };
+    if (ok) { $('jMsg').innerHTML = '<span class="muted">Sent at ' + clock(Date.now()) + '. You can change answers and send again.</span>'; $('jDoneText').textContent = team.name + ' is on the big screen. Sent at ' + clock(Date.now()) + '.'; $('jDoneCode').textContent = code; $('jDone').hidden = false; }
+    else $('jMsg').innerHTML = '<span class="bad">Could not send. Check the internet and press Send again, or read this code to the leader:</span><code>' + esc(code) + '</code>'; };
 
   const valid = d => d && Array.isArray(d.teams) && d.teams.length >= 1 && d.teams.length <= MAXT && d.teams[0].home && Array.isArray(d.prog) && d.prog.length === d.teams.length;
   function start(d) { const local = store.get('ty20.state'); if (valid(d)) state = d; else if (valid(local)) state = local; route(); }
