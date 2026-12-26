@@ -88,7 +88,7 @@ details.card{margin-top:10px}details.card>summary{cursor:pointer}
   <textarea id="paste" aria-label="Paste answer rows here" placeholder="Paste the answer rows from Sheets or Excel here"></textarea>
   <p><button id="pasteBtn" class="primary">Add the pasted teams</button> <span id="pasteMsg" role="status"></span></p>
  </details>
- <details class="card"><summary><b>How the simulator counts</b></summary><p class="muted">Every team starts on 1,000 a month and meets the same surprises: a bill at 24, six months without a job at 27, a car repair at 29, a bonus at 34, a medical bill at 36. Prices rise 2% a year. The salary rises 2% a year, plus 0.8% for each skills share. Seven moments are decided in advance: a trip at 22, a job abroad at 25, a friend's business at 28, a home at 30, a wedding at 32, a family member in need at 35, a promotion at 37. A moment left empty is asked live. Whatever cannot be paid comes from the emergency fund, then from savings, then from a loan at 18% a year; while a team is in debt, a quarter of what is left each year goes to the debt first. If the debt grows bigger than a year of salary, the team is moved to the cheapest home, food and phone, and half of what is left goes to the debt. The four life scores move a little every year with the choices. All the numbers are invented to make the choices visible. Answers sent from phones pass through the public relay ntfy.sh under a random session name; they hold a team name and the choices, nothing else.</p></details>
+ <details class="card"><summary><b>How the simulator counts</b></summary><p class="muted">Every team starts on 1,000 a month and meets the same surprises: a bill at 24, six months without a job at 27, a car repair at 29, a bonus at 34, a medical bill at 36. Prices rise 2% a year. The salary rises 2% a year, plus 0.8% for each skills share. Seven moments are decided in advance: a trip at 22, a job abroad at 25, a friend's business at 28, a home at 30, a wedding at 32, a family member in need at 35, a promotion at 37. A moment left empty is asked live. Whatever cannot be paid comes from the emergency fund, then from savings, then from a loan at 18% a year; while a team is in debt, a quarter of what is left each year goes to the debt first. If the debt grows bigger than a year of salary, the team is moved to the cheapest home, food and phone, and half of what is left goes to the debt. The four life scores move a little every year with the choices. All the numbers are invented to make the choices visible. Answers sent from phones are stored in your Firebase database (twenty-years-game) under a random session name; they hold a team name and the choices, nothing else.</p></details>
 </section>
 
 <style>
@@ -2684,7 +2684,7 @@ if (typeof document !== 'undefined') (function () {
   const LIFE = ['home', 'food', 'car', 'phone', 'insure', 'study', 'side'], RULES = ['cushion', 'place', 'raise'];
   const SHORT = { 4: 'Surprise bill', 7: 'Job loss', 12: 'Wedding', 16: 'Medical bill' };
   const fresh = () => ({ teams: EXAMPLES(), prog: [0, 0, 0, 0], cur: 0, example: true });
-  const RELAY = 'https://ntfy.sh', topic = id => 'twenty-years-' + id;   // the one place that knows how answers travel from a phone to the big screen
+  const DB = 'https://twenty-years-game-default-rtdb.firebaseio.com', gameUrl = id => DB + '/games/' + id;   // the one place that knows where answers travel from a phone to the big screen
   const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
   const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   let state = fresh(), live = null, es = null, linked = false, openTeam = -1, timer = null, hoverYear = null, geo = { L: 64, R: 96 };
@@ -2856,25 +2856,32 @@ if (typeof document !== 'undefined') (function () {
     $('arrivals').innerHTML = live.arrivals.length ? '<b>' + live.arrivals.length + ' team' + (live.arrivals.length === 1 ? '' : 's') + ' in:</b> ' + live.arrivals.map(a => esc(a.name) + ' <span class="muted">' + clock(a.time) + '</span>').join(' · ') : '<span class="muted">No team has sent its answers yet.</span>'; }
   function toast(text) { const t = $('toast'); t.textContent = text; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 6000); }
   function arrived(name, time) { live.arrivals = live.arrivals.filter(a => a.name.toLowerCase() !== name.toLowerCase()); live.arrivals.push({ name, time }); store.set('ty20.live', live); liveView(); toast(name + ' just sent their answers'); }
-  function handle(m) { if (!m || m.event !== 'message' || !m.id || live.seen.includes(m.id)) return; live.seen.push(m.id); live.lastId = m.id; store.set('ty20.live', live);
-    let d = null; try { if (String(m.message).length < 2000) d = JSON.parse(m.message); } catch (e) {} if (!d || d.v !== 1 || !d.a || typeof d.a !== 'object') return;
-    const t = teamFromAnswers(d.a).team; t.name = t.name.slice(0, 24); addTeams([t]); arrived(t.name, (m.time || Date.now() / 1000) * 1000); }
-  async function poll() { try { const r = await fetch(RELAY + '/' + topic(live.session) + '/json?poll=1&since=' + (live.lastId || 'all')); if (!r.ok) return;
-      (await r.text()).split('\n').forEach(l => { if (l.trim()) try { handle(JSON.parse(l)); } catch (e) {} }); } catch (e) {} }
-  function listen(restart) { if (!live) { live = store.get('ty20.live'); if (!live || !live.session) live = { session: newId(), seen: [], arrivals: [], lastId: '' }; store.set('ty20.live', live); }
+  // one entry per phone: { code: "<answers as a short code> <team name>", at: <server time> }
+  function handle(key, v) { if (!v || typeof v.code !== 'string' || v.code.length > 80) return; const stamp = key + ':' + v.at; if (live.seen.includes(stamp)) return; live.seen.push(stamp);
+    const a = answersFromCode(v.code); if (!a) { store.set('ty20.live', live); return; } const t = teamFromAnswers(a).team; t.name = t.name.slice(0, 24);
+    const old = live.names[key]; live.names[key] = t.name;
+    if (old && old.toLowerCase() !== t.name.toLowerCase()) { const k = state.teams.findIndex(x => x.name.toLowerCase() === old.toLowerCase()); if (k >= 0 && !state.example) state.teams[k].name = t.name; live.arrivals = live.arrivals.filter(x => x.name.toLowerCase() !== old.toLowerCase()); }   // the same phone sent again under a new team name
+    addTeams([t]); arrived(t.name, typeof v.at === 'number' ? v.at : Date.now()); }
+  const handleAll = o => { if (o && typeof o === 'object') Object.keys(o).forEach(k => handle(k, o[k])); };
+  async function poll() { try { const r = await fetch(gameUrl(live.session) + '.json'); if (r.ok) { handleAll(await r.json()); if (!linked) { linked = true; liveView(); } } } catch (e) {} }
+  function listen(restart) { if (!live) { live = store.get('ty20.live'); if (!live || !live.session || !live.names) live = { session: newId(), seen: [], arrivals: [], names: {} }; store.set('ty20.live', live); }
     if (es && !restart) return; if (es) es.close(); linked = false;
-    try { es = new EventSource(RELAY + '/' + topic(live.session) + '/sse'); es.onopen = () => { linked = true; liveView(); poll(); }; es.onmessage = e => { try { handle(JSON.parse(e.data)); } catch (x) {} }; es.onerror = () => { linked = false; liveView(); }; } catch (e) { es = null; }
-    poll(); }
+    try { es = new EventSource(gameUrl(live.session) + '.json');
+      es.onopen = () => { linked = true; liveView(); };
+      es.addEventListener('put', e => { try { const d = JSON.parse(e.data); if (d.path === '/') handleAll(d.data); else if (d.path.split('/').length === 2) handle(d.path.slice(1), d.data); else poll(); } catch (x) {} });
+      es.addEventListener('patch', () => poll());
+      es.onerror = () => { linked = false; liveView(); }; } catch (e) { es = null; }
+    poll(); clearInterval(listen.t); listen.t = setInterval(poll, 15000); }
   $('copyJoin').onclick = async () => { try { await navigator.clipboard.writeText(joinUrl()); $('copyJoinMsg').textContent = 'Copied.'; } catch (e) { $('copyJoinMsg').textContent = 'Select the link and copy it by hand.'; } };
   const showQr = on => { $('overlay').hidden = !on; }; $('bigQr').onclick = $('qrBox').onclick = () => showQr(true); $('closeQr').onclick = () => showQr(false);
   $('newSession').onclick = e => { const b = e.currentTarget; if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Press again: clears the teams and makes a new code'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'New session'; }, 5000); return; }
-    b.dataset.sure = ''; b.textContent = 'New session'; stop(); live = { session: newId(), seen: [], arrivals: [], lastId: '' }; store.set('ty20.live', live); state = fresh(); openTeam = -1; save(); listen(true); teamsView(); };
+    b.dataset.sure = ''; b.textContent = 'New session'; stop(); live = { session: newId(), seen: [], arrivals: [], names: {} }; store.set('ty20.live', live); state = fresh(); openTeam = -1; save(); listen(true); teamsView(); };
 
   // ---------- the phone page ----------
   let J = null;
   function joinView(session) {
     if (J && J.session === session) return;
-    const key = 'ty20.draft.' + session, saved = store.get(key), a = saved && saved.shares && saved.live ? saved : { name: '', shares: { fun: 0, skills: 0, save: 0, people: 0, give: 0 }, live: {} };
+    const key = 'ty20.draft.' + session, saved = store.get(key), a = saved && saved.shares && saved.live ? saved : { name: '', shares: { fun: 0, skills: 0, save: 0, people: 0, give: 0 }, live: {} }; a.key = a.key || 'p' + newId();
     J = { session, a, sent: 0 }; $('jStory').textContent = 'You are 20 and you just got your first job. You earn 1,000 a month. Food and transport already take 200 a month. Whatever does not fit in your salary is borrowed at 18% a year. Answer together as a team, then press Send.'; $('jName').value = a.name;
     const q = (k, title, opts) => '<div class="jq" data-q="' + k + '"><div class="jt">' + esc(title) + '</div>' + opts.map(([o, text]) => '<button class="jo" data-k="' + k + '" data-o="' + o + '" aria-pressed="false">' + esc(text) + '</button>').join('') + '</div>';
     const ch = k => q(k, CHOICES[k][1], CHOICES[k][2].map(o => [o[0], o.slice(3)]));
@@ -2902,9 +2909,9 @@ if (typeof document !== 'undefined') (function () {
     [...LIFE, ...RULES].forEach(k => { if (!a[k]) { const el = document.querySelector('.jq[data-q="' + k + '"]'); el.classList.add('miss'); miss.push([CHOICES[k][1], el]); } });
     if (SHARE.reduce((n, [k]) => n + a.shares[k], 0) !== 6) { const el = document.querySelector('.jq[data-q="shares"]'); el.classList.add('miss'); miss.push(['Give out exactly 6 shares', el]); }
     if (miss.length) { $('jMsg').innerHTML = '<span class="bad">Still to do: ' + miss.slice(0, 3).map(m => esc(m[0])).join(', ') + (miss.length > 3 ? ' and ' + (miss.length - 3) + ' more' : '') + '.</span>'; miss[0][1].scrollIntoView({ block: 'center' }); return; }
-    const team = teamFromAnswers({ name: a.name, ...Object.fromEntries([...LIFE, ...RULES].map(k => [k, a[k]])), ...a.shares, ...a.live }).team, code = teamCode(team), btn = $('jSend');
+    const team = teamFromAnswers({ name: a.name.slice(0, 24), ...Object.fromEntries([...LIFE, ...RULES].map(k => [k, a[k]])), ...a.shares, ...a.live }).team, code = teamCode(team), btn = $('jSend');
     btn.disabled = true; btn.textContent = 'Sending...'; let ok = false;
-    try { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000); const r = await fetch(RELAY + '/' + topic(J.session), { method: 'POST', body: JSON.stringify({ v: 1, a: answersFromTeam(team) }), signal: ctl.signal }); clearTimeout(t); ok = r.ok; } catch (e) {}
+    try { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000); const r = await fetch(gameUrl(J.session) + '/' + a.key + '.json', { method: 'PUT', body: JSON.stringify({ code, at: { '.sv': 'timestamp' } }), signal: ctl.signal }); clearTimeout(t); ok = r.ok; } catch (e) {}
     btn.disabled = false; btn.textContent = 'Send again';
     $('jMsg').innerHTML = ok ? '<b>Sent at ' + clock(Date.now()) + '.</b> Look at the big screen: your team should be there. You can change answers and send again.<code>' + esc(code) + '</code>'
       : '<span class="bad">Could not send. Check the internet and press Send again, or read this code to the leader:</span><code>' + esc(code) + '</code>'; };
