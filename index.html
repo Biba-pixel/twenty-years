@@ -135,14 +135,14 @@ body.phone .top{display:none}body.phone .wrap{max-width:600px;padding-bottom:150
   <button id="qrBox" class="qrBox" aria-label="Show the join code full screen"></button>
   <div><h2>The twenty-year plan: one phone per team</h2>
    <p style="margin:6px 0"><b>You are 20 and you just got your first job: 1,000 a month.</b> Plan your whole life together, and argue about it: where you live, what you spend, what you save, and what you will do at eleven moments in your future.</p>
-   <p class="muted" style="margin:6px 0">One person per team scans the code. There are 30 answers in four parts, so give it real time. When the team presses Send, that phone stays open: five more surprises will arrive on it during the race.</p>
+   <p class="muted" style="margin:6px 0">One person per team scans the code. There are 30 answers in four parts, so give it real time. Right after them, five surprises appear on the phone one at a time; when the team has answered the fifth, it is in.</p>
    <div class="joinUrl" id="joinUrl"></div>
    <div class="bar"><button id="copyJoin">Copy the link</button><button id="bigQr">Show the code full screen</button><button id="newSession">New session</button><span id="copyJoinMsg" class="muted" role="status"></span></div>
    <div id="liveStatus" class="small" role="status"></div></div></div></div>
  <div class="bar"><h3>Teams</h3><span id="exTag" class="tag">Example teams: the first team to join replaces them</span></div>
  <div id="teamList"></div>
  <div class="bar"><button id="addBtn">Add a team by hand</button><button id="exampleBtn">Back to the example teams</button><span id="teamsMsg" class="bad" role="status"></span><span style="flex:1"></span><a class="go" href="#run">Next: phase 3</a></div>
- <details class="card"><summary><b>How the game counts</b></summary><p class="muted">Every team plays the same person: 20 years old, 1,000 a month, with 200 of basics nobody can avoid. The salary grows about 2% a year, faster with skills and studies. What is left after the bills is cut into six shares; the saving shares follow the team's money rules. Investments follow the same fixed run of good and bad years for everyone, about 7% a year on average, with a fall of 30% at 27 and of 20% at 37. Costs the cash cannot cover follow the team's rule: savings, family, or a credit card at 18% a year. Fixed moments everybody meets: half a year without salary at 27, a car repair at 29, a medical bill at 36. Eleven moments are decided in advance and five are asked live. Five scores out of 100 are kept: money (100 = 250,000), family and friends, enjoyment, growth, and security (cash for six months of bills, insurance, a home, no debt). The life score is their average, and the highest life score at 40 wins. All the numbers are invented to make the choices visible; they are not a forecast and not advice.</p></details>
+ <details class="card"><summary><b>How the game counts</b></summary><p class="muted">Every team plays the same person: 20 years old, 1,000 a month, with 200 of basics nobody can avoid. The salary grows about 2% a year, faster with skills and studies. What is left after the bills is cut into six shares; the saving shares follow the team's money rules. Investments follow the same fixed run of good and bad years for everyone, about 7% a year on average, with a fall of 30% at 27 and of 20% at 37. Costs the cash cannot cover follow the team's rule: savings, family, or a credit card at 18% a year. Fixed moments everybody meets: half a year without salary at 27, a car repair at 29, a medical bill at 36. Eleven moments are decided in advance, and five surprises are answered on the phone right after the plan. The race stops at each surprise to show what every team chose. Five scores out of 100 are kept: money (100 = 250,000), family and friends, enjoyment, growth, and security (cash for six months of bills, insurance, a home, no debt). The life score is their average, and the highest life score at 40 wins. All the numbers are invented to make the choices visible; they are not a forecast and not advice.</p></details>
 </section>
 
 <section id="run" class="view">
@@ -193,9 +193,9 @@ body.phone .top{display:none}body.phone .wrap{max-width:600px;padding-bottom:150
 <section id="join" class="view">
  <div id="jPlan">
   <h1 class="pgt">Your team's plan</h1>
-  <div class="namecard"><label for="jName">Team name</label><input id="jName" type="text" maxlength="24" autocomplete="off" placeholder="Choose a team name"><p>You are 20 and you just got your first job: 1,000 a month. Plan your whole life together: 30 answers in four parts. Argue about them. The team with the best life at 40 wins, and money is only one part of it.</p></div>
+  <div class="namecard"><label for="jName">Team name</label><input id="jName" type="text" maxlength="24" autocomplete="off" placeholder="Choose a team name"><p>You are 20 and you just got your first job: 1,000 a month. Plan your whole life together: 30 answers in four parts, then five surprises. Argue about them. The team with the best life at 40 wins, and money is only one part of it.</p></div>
   <div id="jForm"></div>
-  <div class="jbar"><div><div id="jStatus" class="num"></div><div id="jMsg" role="status"></div><button id="jSend" class="primary">Send our plan</button></div></div>
+  <div class="jbar"><div><div id="jStatus" class="num"></div><div id="jMsg" role="status"></div><button id="jSend" class="primary">Next: five surprises</button></div></div>
  </div>
  <div id="jLive" hidden></div>
 </section>
@@ -2556,12 +2556,12 @@ const PARTS = [
   ] },
 ];
 const SHARES = { fun: ['Fun now', 'going out, clothes, games'], skills: ['Learning new skills', 'courses, languages, books'], save: ['Saving', 'it goes where your money rules say'], people: ['Family and friends', 'time and money spent on people'], give: ['Giving', 'helping others, donations'] };
-const EVENTS = [   // asked live, at the end of that year; the answer takes effect the year after
-  { year: 3, key: 'coin', title: 'The sure thing', q: 'A friend shows you a coin that doubled last month. "It cannot lose." What do you do?', o: ['Put in 2,000', 'Put in 500', 'Stay out'], def: 'C' },
-  { year: 7, key: 'crash', title: 'Markets crash', q: 'Investments just lost 30% in one year. Everyone is talking about it. What do you do?', o: ['Sell all my investments and stay in the bank', 'Do nothing and keep going', 'Buy more: move my cash and bank savings into investments'], def: 'B' },
-  { year: 8, key: 'bill', title: 'A surprise bill', q: 'Markets are still down, and you suddenly have to pay 3,000. Where does it come from?', o: ['My cash first, then my bank savings', 'I sell investments (selling in a hurry costs 10%)', 'A credit card, at 18% a year'], def: 'A' },
-  { year: 13, key: 'bonus', title: 'A bonus', q: 'You receive a bonus of 5,000. What do you do with it?', o: ['Enjoy all of it', 'Enjoy half, invest half', 'Invest all of it'], def: 'A' },
-  { year: 17, key: 'crash2', title: 'Markets fall again', q: 'Investments just lost 20%. What do you do this time?', o: ['Sell all my investments and stay in the bank', 'Do nothing and keep going', 'Buy more: move my cash and bank savings into investments'], def: 'B' },
+const EVENTS = [   // five surprises, answered on the phone right after the plan; each one happens at the end of that year and takes effect the year after
+  { year: 3, key: 'coin', title: 'The sure thing', q: 'A friend shows you a coin that doubled last month. "It cannot lose." What do you do?', o: ['Put in 2,000', 'Put in 500', 'Stay out'], s: ['Puts in 2,000', 'Puts in 500', 'Stays out'], def: 'C' },
+  { year: 7, key: 'crash', title: 'Markets crash', q: 'Investments just lost 30% in one year. Everyone is talking about it. What do you do?', o: ['Sell all my investments and stay in the bank', 'Do nothing and keep going', 'Buy more: move my cash and bank savings into investments'], s: ['Sells', 'Holds', 'Buys more'], def: 'B' },
+  { year: 8, key: 'bill', title: 'A surprise bill', q: 'Markets are still down, and you suddenly have to pay 3,000. Where does it come from?', o: ['My cash first, then my bank savings', 'I sell investments (selling in a hurry costs 10%)', 'A credit card, at 18% a year'], s: ['Cash and bank', 'Sells investments', 'Credit card'], def: 'A' },
+  { year: 13, key: 'bonus', title: 'A bonus', q: 'You receive a bonus of 5,000. What do you do with it?', o: ['Enjoy all of it', 'Enjoy half, invest half', 'Invest all of it'], s: ['Enjoys it', 'Half and half', 'Invests it'], def: 'A' },
+  { year: 17, key: 'crash2', title: 'Markets fall again', q: 'Investments just lost 20%. What do you do this time?', o: ['Sell all my investments and stay in the bank', 'Do nothing and keep going', 'Buy more: move my cash and bank savings into investments'], s: ['Sells', 'Holds', 'Buys more'], def: 'B' },
 ];
 const QS = PARTS.flatMap(x => x.qs), QKEYS = QS.map(x => x.k), SHARE_KEYS = Object.keys(SHARES), PLAN_COUNT = QKEYS.length + SHARE_KEYS.length;   // 25 choices + 5 shares = 30 answers, plus the team name
 const QBY = Object.fromEntries(QS.map(x => [x.k, x])), pick = (t, k) => { const x = QBY[k], i = 'ABCD'.indexOf(t[k]); return i >= 0 && i < x.o.length ? x.o[i] : null; };
@@ -2782,9 +2782,9 @@ if (typeof document !== 'undefined') (function () {
   // ---------- leader: listening to phones, telling phones what is happening ----------
   const openIdx = () => state.future ? -1 : EVENTS.findIndex((e, i) => e.year === state.year && state.closed <= i);
   const cast = what => { if (live) send(live.session, '_live', 'E:' + what + ':' + live.round); };
-  const castNow = () => { const i = openIdx(); cast(i >= 0 && !state.reveal ? i : state.year >= 20 ? 'end' : state.year > 0 ? 'run' : '-'); };
+  const castNow = () => { cast(state.year >= 20 ? 'end' : state.year > 0 ? 'run' : '-'); };
   const plansOk = () => state.teams.every(teamOk);
-  function resetRace() { stop(); state.year = 0; state.closed = 0; state.reveal = false; state.future = false; if (!state.example) state.teams.forEach(t => t.ev = '-----'); if (live) { live.round++; store.set('inv.live', live); } save(); cast('-'); }
+  function resetRace() { stop(); state.year = 0; state.closed = 0; state.reveal = false; state.future = false; if (live) { live.round++; store.set('inv.live', live); } save(); cast('-'); }
   function handle(key, v) { if (key[0] === '_' || !v || typeof v.code !== 'string' || v.code.length > 80) return; const stamp = key + ':' + v.at; if (live.seen.includes(stamp)) return; live.seen.push(stamp); if (live.seen.length > 800) live.seen.splice(0, 300); store.set('inv.live', live);
     if (v.code.startsWith('Q:')) { const m = /^Q:([A-E]+) (.*)$/.exec(v.code); if (!m || !quizValid(m[1])) return; const name = m[2].trim().slice(0, 24) || 'Someone'; live.quiz[key] = { name, ans: m[1], at: typeof v.at === 'number' ? v.at : Date.now() }; store.set('inv.live', live); if (view() === 'quiz') quizView(); toast(name + ' finished the quiz'); return; }
     if (v.code.startsWith('I:')) { soloHandle(key, v); return; }
@@ -2794,10 +2794,10 @@ if (typeof document !== 'undefined') (function () {
       if (!state.example && state.year > 0) { toast(t.name + ' tried to join, but the race has started'); return; }
       if (state.example) { stop(); state = { teams: [], year: 0, closed: 0, reveal: false, future: false, example: false }; }
       unique(-1); if (state.teams.length >= MAXT) { toast(t.name + ' could not join: six teams is the most'); return; }
-      t.key = key; t.ev = '-----'; state.teams.push(t); save(); toast(t.name + ' is in'); refresh(); return; }
+      t.key = key; state.teams.push(t); save(); toast(t.name + ' is in'); refresh(); return; }
     const cur = state.teams[k];
-    if (state.year === 0) { unique(k); t.key = key; t.ev = '-----'; const diff = teamCode(cur) !== teamCode(t); state.teams[k] = t; save(); if (diff) { toast(t.name + ' changed their plan'); refresh(); } return; }
-    const i = openIdx(); if (i >= 0 && !state.reveal && 'ABC'.includes(t.ev[i]) && cur.ev[i] !== t.ev[i]) { const ev = cur.ev.split(''); ev[i] = t.ev[i]; cur.ev = ev.join(''); save(); if (view() === 'run') decideView(); } }
+    if (state.year === 0) { unique(k); t.key = key; const diff = teamCode(cur) !== teamCode(t); state.teams[k] = t; save(); if (diff) { toast(t.name + ' changed their plan'); refresh(); } return; }
+  }
   const handleAll = o => { if (o && typeof o === 'object') Object.keys(o).forEach(k => handle(k, o[k])); };
   async function poll() { try { const r = await fetch(gameUrl(live.session) + '.json'); if (r.ok) { handleAll(await r.json()); if (!linked) { linked = true; liveView(); } } } catch (e) {} }
   function listen() { if (!live) { live = store.get('inv.live'); if (!live || !live.session || !live.quiz) live = { session: newId(), seen: [], quiz: {}, round: 1 }; if (!live.solo || !live.solo.people) live.solo = { people: {}, seed: null, year: 0 }; store.set('inv.live', live); castNow(); castSolo(); }
@@ -2850,13 +2850,13 @@ if (typeof document !== 'undefined') (function () {
     $('teamList').innerHTML = state.teams.map((t, i) => { const sum = shareSum(t), open = editOpen === i;
       return '<div class="card team" style="--c:var(' + COLORS[i] + ')"><div class="hd"><input type="text" id="name' + i + '" data-i="' + i + '" value="' + esc(t.name) + '" maxlength="24" aria-label="Team name"><span class="muted small">' + esc(planShort(t)) + '</span><span style="flex:1"></span><button data-ed="' + i + '">' + (open ? 'Close the plan' : 'See or change the plan') + '</button><button data-rm="' + i + '"' + (state.teams.length < 2 ? ' disabled' : '') + '>Remove</button></div>' +
         (open ? '<div class="edit"><div><h4>Life</h4>' + PARTS[0].qs.map(x => seg(i, x, t)).join('') + '</div><div><h4>Six shares</h4>' + SHARE_KEYS.map(k => '<div class="row"><span>' + SHARES[k][0] + '</span><span class="step"><button data-i="' + i + '" data-k="' + k + '" data-d="-1"' + (t[k] <= 0 ? ' disabled' : '') + ' aria-label="Fewer shares for ' + SHARES[k][0] + '">-</button><span class="num">' + t[k] + '</span><button data-i="' + i + '" data-k="' + k + '" data-d="1"' + (sum >= 6 ? ' disabled' : '') + ' aria-label="More shares for ' + SHARES[k][0] + '">+</button></span></div>').join('') +
-          '<div class="row"><span class="' + (sum === 6 ? 'muted' : 'bad') + '">' + sum + ' of 6 shares placed</span></div><h4>Money rules</h4>' + PARTS[2].qs.map(x => seg(i, x, t)).join('') + '</div><div style="grid-column:1/-1"><h4>Eleven moments</h4><div class="mgrid">' + PARTS[3].qs.map(x => seg(i, x, t)).join('') + '</div></div></div>' : '') + '</div>'; }).join('');
+          '<div class="row"><span class="' + (sum === 6 ? 'muted' : 'bad') + '">' + sum + ' of 6 shares placed</span></div><h4>Money rules</h4>' + PARTS[2].qs.map(x => seg(i, x, t)).join('') + '</div><div style="grid-column:1/-1"><h4>Eleven moments</h4><div class="mgrid">' + PARTS[3].qs.map(x => seg(i, x, t)).join('') + '</div><h4>Five surprises</h4><div class="mgrid">' + EVENTS.map((e, n) => '<div class="row"><span>' + esc('At ' + (20 + e.year) + ': ' + e.title) + '</span><span class="seg">' + e.s.map((o, m) => '<button data-i="' + i + '" data-e="' + n + '" data-o="' + 'ABC'[m] + '" aria-pressed="' + (t.ev[n] === 'ABC'[m]) + '">' + esc(o) + '</button>').join('') + '</span></div>').join('') + '</div></div></div>' : '') + '</div>'; }).join('');
     $('teamsMsg').textContent = plansOk() ? '' : 'Every team must place exactly 6 shares before the race.'; }
   function edited() { if (state.example) state.example = false; resetRace(); }
   $('teamList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.ed != null) { editOpen = editOpen === +b.dataset.ed ? -1 : +b.dataset.ed; teamsView(); return; }
     if (b.dataset.rm != null) { if (state.teams.length < 2) return; state.teams.splice(+b.dataset.rm, 1); editOpen = -1; edited(); teamsView(); return; }
-    const t = state.teams[+b.dataset.i]; if (b.dataset.k) t[b.dataset.k] = Math.max(0, Math.min(6, t[b.dataset.k] + +b.dataset.d)); else if (b.dataset.c) t[b.dataset.c] = b.dataset.o; else return; edited(); teamsView(); });
+    const t = state.teams[+b.dataset.i]; if (b.dataset.e != null) { const ev = t.ev.split(''); ev[+b.dataset.e] = b.dataset.o; t.ev = ev.join(''); } else if (b.dataset.k) t[b.dataset.k] = Math.max(0, Math.min(6, t[b.dataset.k] + +b.dataset.d)); else if (b.dataset.c) t[b.dataset.c] = b.dataset.o; else return; edited(); teamsView(); });
   $('teamList').addEventListener('input', e => { if (e.target.id?.startsWith('name')) { state.teams[+e.target.dataset.i].name = e.target.value; if (state.example) state.example = false; save(); } });
   $('addBtn').onclick = () => { if (state.teams.length >= MAXT) return; state.teams.push({ ...blankTeam('Team ' + (state.teams.length + 1)), key: 'm' + newId() }); edited(); teamsView(); };
   $('exampleBtn').onclick = () => { stop(); state = fresh(); save(); cast('-'); teamsView(); };
@@ -2869,7 +2869,7 @@ if (typeof document !== 'undefined') (function () {
     const t0 = performance.now(), tick = now => { const p = Math.max(0, Math.min(1, (now - t0) / dur)); set(from + (to - from) * (linear ? p : ease(p))); paint(); if (p < 1) raf = requestAnimationFrame(tick); else if (done) done(); }; raf = requestAnimationFrame(tick); }
   function stop() { clearInterval(timer); timer = null; if ($('playBtn')) $('playBtn').textContent = 'Play'; }
   function step() { if (state.future || state.year >= 20 || openIdx() >= 0 || !plansOk()) { stop(); draw(); return; }
-    state.year++; save(); draw('step'); const i = openIdx(); if (i >= 0) { stop(); cast(i); } else if (state.year >= 20) { stop(); cast('end'); } else if (state.year === 1) cast('run'); }
+    state.year++; save(); draw('step'); const i = openIdx(); if (i >= 0) { stop(); cast('run'); } else if (state.year >= 20) { stop(); cast('end'); } else if (state.year === 1) cast('run'); }
   function play() { if (state.future || state.year >= 20 || openIdx() >= 0 || !plansOk()) return; $('playBtn').textContent = 'Pause'; step(); if (state.year < 20 && openIdx() < 0) { clearInterval(timer); timer = setInterval(step, +$('speed').value || 1700); } else stop(); }
   $('playBtn').onclick = () => timer ? stop() : play();
   $('stepBtn').onclick = () => { stop(); step(); };
@@ -2882,11 +2882,12 @@ if (typeof document !== 'undefined') (function () {
     else if (b.dataset.act === 'go') { state.closed = i + 1; state.reveal = false; save(); render(); play(); } });
   $('final').addEventListener('click', e => { if (!e.target.closest('[data-ff]') || state.future) return; state.future = true; save(); render(); tween(v => xmax = v, 20, 40, 800, () => tween(v => disp = v, 20, 40, 7000, () => render(), true)); });
 
-  function decideView() { const i = openIdx(), box = $('decide'); box.hidden = i < 0; if (i < 0) return; const e = EVENTS[i], done = state.teams.filter(t => 'ABC'.includes(t.ev[i])).length, all = done === state.teams.length;
+  function decideView() { const i = openIdx(), box = $('decide'); box.hidden = i < 0; if (i < 0) return; const e = EVENTS[i];
+    if (!state.reveal) { state.teams.forEach(t => { if (!'ABC'.includes(t.ev[i])) { const ev = t.ev.split(''); ev[i] = e.def; t.ev = ev.join(''); } }); state.reveal = true; save(); }   // the teams answered right after their plan: show what each one chose
     box.className = EVCOL[i]; const chip = (t, k) => '<span class="who" style="--c:var(' + COLORS[k] + ')"><span class="chip"></span>' + esc(t.name) + '</span>';
-    box.innerHTML = '<header><h3>Life event ' + (i + 1) + ' of 5: ' + esc(e.title) + '</h3><p>' + esc(e.q) + '</p></header><div class="body">' +
+    box.innerHTML = '<header><h3>Surprise ' + (i + 1) + ' of 5: ' + esc(e.title) + '</h3><p>' + esc(e.q) + '</p></header><div class="body">' +
       '<div class="opts3">' + e.o.map((o, n) => '<div class="optc"><b>' + 'ABC'[n] + '. ' + esc(o) + '</b>' + (state.reveal ? state.teams.map((t, k) => t.ev[i] === 'ABC'[n] ? chip(t, k) : '').join('') : '') + '</div>').join('') + '</div>' +
-      (state.reveal ? '<div class="bar"><button class="primary" data-act="go" style="font-size:18px;padding:10px 22px">Continue the race</button><span class="muted">The answers take effect next year.</span></div>'
+      (state.reveal ? '<div class="bar"><button class="primary" data-act="go" style="font-size:18px;padding:10px 22px">Continue the race</button><span class="muted">Every team answered this before the race. The answers take effect next year.</span></div>'
         : '<div class="wait">' + state.teams.map((t, k) => '<span class="wrow' + ('ABC'.includes(t.ev[i]) ? ' ok' : '') + '" style="--c:var(' + COLORS[k] + ')"><span class="chip"></span><b>' + esc(t.name) + '</b> ' + ('ABC'.includes(t.ev[i]) ? '✓' : '<span class="muted">waiting</span>') + [...'ABC'].map(o => '<button data-t="' + k + '" data-o="' + o + '" aria-label="Set ' + o + ' for ' + esc(t.name) + '">' + o + '</button>').join('') + '</span>').join('') + '</div>' +
           '<div class="bar"><button class="primary" data-act="reveal" style="font-size:18px;padding:10px 22px">Show the answers</button><span class="muted">' + (all ? 'Everyone has answered.' : done + ' of ' + state.teams.length + ' answered on their phones. A team with no answer gets "' + esc(e.o['ABC'.indexOf(e.def)]) + '".') + '</span></div>') + '</div>'; }
 
@@ -2966,7 +2967,7 @@ if (typeof document !== 'undefined') (function () {
   const jSave = () => store.set('inv.draft.' + J.session, J.a), jTeam = () => { const t = { name: J.a.name.trim().slice(0, 24), ev: J.a.ev }; QKEYS.forEach(k => t[k] = J.a[k]); SHARE_KEYS.forEach(k => t[k] = J.a[k]); return t; };
   function joinView(session) { if (!J || J.session !== session) { const d = store.get('inv.draft.' + session), blank = { name: '', ev: '-----', key: 'p' + newId(), sent: false, round: 0 }; QKEYS.forEach(k => blank[k] = ''); SHARE_KEYS.forEach(k => blank[k] = 0);
       J = { session, a: d && d.key && 'short' in d && 'own' in d ? d : blank, status: '-', sentMsg: '' }; buildPlan(); }
-    $('jName').value = J.a.name; if (J.a.sent) goLive(); else { $('jPlan').hidden = false; $('jLive').hidden = true; jRefresh(); } }
+    $('jName').value = J.a.name; if (J.a.sent) goLive(); else if (J.a.step === 'ev') { jRefresh(); J.evn = Math.max(0, [...J.a.ev].findIndex(c => !'ABC'.includes(c))); evCard(); } else { $('jPlan').hidden = false; $('jLive').hidden = true; jRefresh(); } }
   function buildPlan() { let n = 0; const opt = (k, o, text, sub) => '<button class="jo" data-k="' + k + '" data-o="' + o + '" aria-pressed="false"><span>' + esc(text) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></button>';
     $('jForm').innerHTML = PARTS.map((part, pi) => '<div class="sec ' + SECCOL[pi] + '" id="jsec' + pi + '"><div class="sh"><span class="badge">' + (pi + 1) + '</span><div><h2>' + esc(part.title) + '</h2><p>' + esc(part.sub) + '</p></div></div><div class="in">' +
       (part.id === 'shares' ? '<div class="pips" id="jPips">' + '<i></i>'.repeat(6) + '<span id="jLeft" style="margin-left:6px"></span></div>' + SHARE_KEYS.map(k => '<div class="js"><span><b>' + (++n) + '. ' + SHARES[k][0] + '</b><small>' + esc(SHARES[k][1]) + '</small></span><span class="step"><button data-s="' + k + '" data-d="-1" aria-label="Fewer shares for ' + SHARES[k][0] + '">-</button><span class="num" id="js_' + k + '">0</span><button data-s="' + k + '" data-d="1" aria-label="More shares for ' + SHARES[k][0] + '">+</button></span></div>').join('')
@@ -2983,22 +2984,25 @@ if (typeof document !== 'undefined') (function () {
     if (!a.name) miss.push(['the team name', $('jName')]);
     PARTS.forEach((part, pi) => { if (part.id === 'shares') { if (shareSum(a) !== 6) { $('jsec' + pi).classList.add('miss'); miss.push(['the six shares', $('jsec' + pi)]); } } else part.qs.forEach(x => { if (!a[x.k]) { $('jq_' + x.k).classList.add('miss'); miss.push([x.s.toLowerCase(), $('jq_' + x.k)]); } }); });
     if (miss.length) { $('jMsg').innerHTML = '<span class="bad">Still to answer: ' + miss.slice(0, 2).map(m => esc(m[0])).join(', ') + (miss.length > 2 ? ' and ' + (miss.length - 2) + ' more' : '') + '.</span>'; miss[0][1].scrollIntoView({ block: 'center' }); return; }
-    const btn = $('jSend'); btn.disabled = true; btn.textContent = 'Sending...'; const ok = await send(J.session, a.key, teamCode(jTeam())); btn.disabled = false; btn.textContent = 'Send our plan';
-    if (ok) { a.sent = true; jSave(); goLive(); } else $('jMsg').innerHTML = '<span class="bad">Could not send. Check the internet and press Send again.</span>'; };
+    a.step = 'ev'; J.evn = 0; jSave(); evCard(); };
+  // The five surprises: one card at a time, right after the plan. The last answer sends everything.
+  function evCard(msg) { const a = J.a, n = J.evn, e = EVENTS[n]; $('jPlan').hidden = true; $('jLive').hidden = false; scrollTo({ top: 0 });
+    $('jLive').innerHTML = '<div class="qzbar"><i style="width:' + (n / EVENTS.length * 100) + '%"></i></div><div class="evc ' + EVCOL[n] + '"><div class="sh"><small>Surprise ' + (n + 1) + ' of ' + EVENTS.length + ' · ' + esc(a.name) + '</small><h2>At ' + (20 + e.year) + ': ' + esc(e.title) + '</h2><p>' + esc(e.q) + '</p></div><div class="in">' + e.o.map((o, m) => '<button class="jo" data-ev="' + n + '" data-o="' + 'ABC'[m] + '" aria-pressed="' + (a.ev[n] === 'ABC'[m]) + '"><span>' + esc(o) + '</span></button>').join('') +
+      '<p id="jEvMsg" class="muted" role="status" style="margin:10px 0 0">' + (msg || 'Decide together, then tap your answer.') + '</p></div></div><div class="bar"><button data-back="1">' + (n ? 'Back' : 'Back to our plan') + '</button>' + (msg && n === EVENTS.length - 1 && 'ABC'.includes(a.ev[n]) ? '<button class="primary" data-retry="1">Send again</button>' : '') + '</div>'; }
+  async function sendPlan() { const a = J.a; evCard('Sending your plan...'); const ok = await send(J.session, a.key, teamCode(jTeam())); if (ok) { a.sent = true; a.step = 'plan'; jSave(); goLive(); } else evCard('<span class="bad">Could not send. Check the internet and press Send again.</span>'); }
   function goLive() { $('jPlan').hidden = true; $('jLive').hidden = false; scrollTo({ top: 0 }); liveCard(); pollLive();
     if (!J.listening) { J.listening = true; try { const s = new EventSource(gameUrl(J.session) + '/_live.json'); s.addEventListener('put', pollLive); s.addEventListener('patch', pollLive); } catch (e) {} setInterval(pollLive, 3500); document.addEventListener('visibilitychange', () => { if (!document.hidden) pollLive(); }); } }
-  async function pollLive() { if (!J || !J.a.sent) return; try { const r = await fetch(gameUrl(J.session) + '/_live.json'); if (!r.ok) return; const v = await r.json(), m = v && typeof v.code === 'string' ? /^E:([0-4]|-|run|end):(\d+)$/.exec(v.code) : null, status = m ? m[1] : '-', round = m ? +m[2] : J.a.round;
-      if (round !== J.a.round) { J.a.round = round; J.a.ev = '-----'; jSave(); J.sentMsg = ''; }
-      if (status !== J.status) { J.status = status; J.sentMsg = ''; liveCard(); } } catch (e) {} }
+  async function pollLive() { if (!J || !J.a.sent) return; try { const r = await fetch(gameUrl(J.session) + '/_live.json'); if (!r.ok) return; const v = await r.json(), m = v && typeof v.code === 'string' ? /^E:([0-4]|-|run|end):(\d+)$/.exec(v.code) : null, status = !m ? '-' : /^[0-4]$/.test(m[1]) ? 'run' : m[1];
+      if (m) J.a.round = +m[2]; if (status !== J.status) { J.status = status; if (J.a.sent) liveCard(); } } catch (e) {} }
   function liveCard() { const a = J.a, st = J.status, name = esc(a.name), box = $('jLive');
-    if (/^[0-4]$/.test(st)) { const i = +st, e = EVENTS[i];
-      box.innerHTML = '<div class="evc ' + EVCOL[i] + '"><div class="sh"><small>Life event ' + (i + 1) + ' of 5 · ' + name + '</small><h2>' + esc(e.title) + '</h2><p>' + esc(e.q) + '</p></div><div class="in">' + e.o.map((o, n) => '<button class="jo" data-ev="' + i + '" data-o="' + 'ABC'[n] + '" aria-pressed="' + (a.ev[i] === 'ABC'[n]) + '"><span>' + esc(o) + '</span></button>').join('') + '<p id="jEvMsg" class="muted" role="status" style="margin:10px 0 0">' + (J.sentMsg || 'Decide together, then tap your answer.') + '</p></div></div>'; return; }
-    box.innerHTML = '<div class="hero"><div class="ok">&#10003;</div><h2>' + (st === 'end' ? 'The race is over' : st === 'run' ? 'The race is on' : name + ' is in') + '</h2><p>' + (st === 'end' ? 'Look at the big screen to see where every team ended up.' : st === 'run' ? 'Watch the big screen. The next life event will appear here.' : 'Keep this page open. Five life events will appear here during the race.') + '</p></div>' +
+    box.innerHTML = '<div class="hero"><div class="ok">&#10003;</div><h2>' + (st === 'end' ? 'The race is over' : st === 'run' ? 'The race is on' : name + ' is in') + '</h2><p>' + (st === 'end' ? 'Look at the big screen to see where every team ended up.' : st === 'run' ? 'Watch the big screen: your twenty years are playing.' : 'Your plan and your five answers are sent. Watch the big screen.') + '</p></div>' +
       (st === '-' ? '<div class="bar"><button id="jEdit">Change our plan</button></div>' : '') + '<p class="muted small">' + esc(planShort(jTeam())) + '</p>'; }
-  $('jLive').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b || !J) return;
-    if (b.id === 'jEdit') { J.a.sent = false; jSave(); $('jPlan').hidden = false; $('jLive').hidden = true; jRefresh(); return; }
-    if (b.dataset.ev == null) return; const i = +b.dataset.ev, ev = J.a.ev.split(''); ev[i] = b.dataset.o; J.a.ev = ev.join(''); jSave(); J.sentMsg = 'Sending...'; liveCard();
-    const ok = await send(J.session, J.a.key, teamCode(jTeam())); J.sentMsg = ok ? 'Sent. You can change your answer until the leader shows the answers.' : '<span class="bad">Could not send. Tap your answer again.</span>'; if (J.status === String(i)) liveCard(); });
+  $('jLive').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !J) return; const a = J.a;
+    if (b.id === 'jEdit') { a.sent = false; a.step = 'plan'; jSave(); $('jPlan').hidden = false; $('jLive').hidden = true; jRefresh(); return; }
+    if (b.dataset.retry) { sendPlan(); return; }
+    if (b.dataset.back) { if (J.evn > 0) { J.evn--; evCard(); } else { a.step = 'plan'; jSave(); $('jPlan').hidden = false; $('jLive').hidden = true; jRefresh(); } return; }
+    if (b.dataset.ev == null || a.sent) return; const n = +b.dataset.ev, ev = a.ev.split(''); ev[n] = b.dataset.o; a.ev = ev.join(''); jSave(); b.parentNode.querySelectorAll('.jo').forEach(x => x.setAttribute('aria-pressed', x === b));
+    setTimeout(() => { if (n < EVENTS.length - 1) { J.evn = n + 1; evCard(); } else sendPlan(); }, 220); });
 
   // ---------- leader: the 10,000 (everyone alone, 36 places, ten years) ----------
   const soloUrl = () => base() + '#invest=' + live.session, MAXP = 60, lerp = (a, y) => { const k = Math.min(a.length - 1, Math.floor(y)), f = y - k; return k >= a.length - 1 ? a[a.length - 1] : a[k] + (a[k + 1] - a[k]) * f; };
