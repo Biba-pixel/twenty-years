@@ -151,7 +151,7 @@ body.phone .top{display:none}body.phone .wrap{max-width:600px;padding-bottom:150
  <div class="card"><div class="liveGrid">
   <button id="sqrBox" class="qrBox" aria-label="Show the code full screen"></button>
   <div><h2>The last game: 10,000 each, one phone per person</h2>
-   <p class="muted" style="margin:6px 0">Everyone plays alone. Each person gets 10,000 and puts it, 1,000 at a time, into any of 36 places: 30 invented companies, gold, government bonds, a property fund, a savings account, cash at home, or a fund that holds a bit of every company. Then the market plays ten years.</p>
+   <p class="muted" style="margin:6px 0">Everyone plays alone. Each person gets 10,000 and puts it, 1,000 at a time, into any of 36 places: 30 invented companies, gold, government bonds, a savings account, cash at home, a fund that holds a bit of every company, or one spin of a roulette wheel. Then the market plays ten years.</p>
    <div class="joinUrl" id="soloUrl"></div>
    <div class="bar"><button id="copySolo">Copy the link</button><button id="bigSoloQr">Show the code full screen</button><span id="copySoloMsg" class="muted" role="status"></span></div>
    <div id="soloCount" role="status"></div><div id="soloNames"></div></div></div></div>
@@ -164,7 +164,7 @@ body.phone .top{display:none}body.phone .wrap{max-width:600px;padding-bottom:150
  </div>
  <div id="soloEnd" class="card" hidden></div>
  <div id="soloFut" class="card" hidden></div>
- <details class="card" style="margin-top:12px"><summary><b>How this game counts</b></summary><p class="muted">Every company is invented. Each time the market starts, a new future is drawn that nobody can know in advance: one year in which everything falls, one group of companies that does well and one that does badly, two companies that soar, and three that go bankrupt. The whole market fund is simply the average of all 30 companies. Cash stays flat, the savings account earns 3% a year, bonds about 4%, and gold and property move on their own. "Another future" keeps everyone's choices and draws a different market. The numbers are made to show what spreading money does; they are not a forecast and not advice.</p></details>
+ <details class="card" style="margin-top:12px"><summary><b>How this game counts</b></summary><p class="muted">Every company is invented. Each time the market starts, a new future is drawn that nobody can know in advance: one year in which everything falls, one group of companies that does well and one that does badly, two companies that soar, and three that go bankrupt. The whole market fund is simply the average of all 30 companies. Cash stays flat, the savings account earns 3% a year, bonds about 4%, and gold moves on its own. "All on black" is one spin of a roulette wheel in the first year: it doubles 18 times out of 37 and is gone the other 19. "Another future" keeps everyone's choices and draws a different market. The numbers are made to show what spreading money does; they are not a forecast and not advice.</p></details>
 </section>
 
 <section id="quizme" class="view">
@@ -2583,27 +2583,28 @@ const COMPANIES = [['Nimbo', 'cloud storage'], ['PixelForge', 'game engines'], [
   ['CrunchBox', 'snacks'], ['GoldenLoaf', 'bakeries'], ['ZestPop', 'soft drinks'], ['Teta\'s Kitchen', 'restaurants'], ['CocoaBay', 'chocolate'],
   ['PennyBank', 'a bank'], ['SafeNest', 'insurance'], ['PayLoop', 'a payment app'], ['CoinHarbor', 'crypto trading'], ['TrustTree', 'loans'],
   ['JetJoy', 'an airline'], ['PlayVerse', 'online games'], ['StreamHut', 'films and series'], ['WanderInn', 'hotels'], ['GoalArena', 'sports clubs']];
-const OTHERS = [['Cash at home', 'never grows, never falls'], ['Savings account', 'about 3% a year'], ['Government bonds', 'a loan to the state'], ['Gold', 'goes its own way'], ['Property fund', 'a share in many buildings'], ['Whole market fund', 'a bit of all 30 companies']];
+const OTHERS = [['Cash at home', 'never grows, never falls'], ['Savings account', 'about 3% a year'], ['Government bonds', 'a loan to the state'], ['Gold', 'goes its own way'], ['All on black', 'roulette: double or nothing'], ['Whole market fund', 'a bit of all 30 companies']];
 const OPTS = [...COMPANIES.map((c, i) => ({ name: c[0], sub: c[1], group: SECTORS[i / 5 | 0] })), ...OTHERS.map(o => ({ name: o[0], sub: o[1], group: 'Other places' }))];
-const B36 = '0123456789abcdefghijklmnopqrstuvwxyz', SOLO_YEARS = 10, SOLO_START = 10000, MKT = 35;
+const B36 = '0123456789abcdefghijklmnopqrstuvwxyz', SOLO_YEARS = 10, SOLO_START = 10000, MKT = 35, BLACK = 34;
 function rng(seed) { let h = 1779033703 ^ seed.length; for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } let a = h >>> 0;
   return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 // One possible future. val[i][y] is what 1 put into place i is worth after y years. Nobody can know it before it is drawn.
 function market(seed) { const r = rng(String(seed)), u = (a, b) => a + (b - a) * r(), pick = n => Math.floor(r() * n), shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = pick(i + 1);[a[i], a[j]] = [a[j], a[i]]; } return a; };
   const Y = SOLO_YEARS, crash = 3 + pick(5), m = Array.from({ length: Y }, (_, y) => y + 1 === crash ? u(-28, -18) : y === crash ? u(12, 20) : u(3, 13));
   const sd = shuffle([5, 3, 1, -1, -3, -7]), badYear = 2 + pick(8), sn = SECTORS.map(() => Array.from({ length: Y }, () => u(-10, 10)));
+  const black = r() < 18 / 37;   // one spin of a roulette wheel: 18 black pockets out of 37
   const fate = shuffle([22, 22, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, -5, -5, -5, -5, -5, -5, -5, -5, -12, -12, -12, -12, 'x', 'x', 'x']), bust = [];
   const val = OPTS.map(() => [1]), ret = OPTS.map(() => []);
   for (let i = 0; i < 30; i++) { const s = i / 5 | 0, gone = fate[i] === 'x' ? 3 + pick(7) : 0; if (gone) bust.push({ i, year: gone });
     for (let y = 1; y <= Y; y++) { let x = m[y - 1] + sd[s] + sn[s][y - 1] + (sd[s] === -7 && y === badYear ? -22 : 0) + (gone ? -10 : fate[i]) + u(-12, 12); x = Math.max(-80, Math.min(150, x)); if (gone && y >= gone) x = -100; ret[i].push(x); val[i].push(val[i][y - 1] * (1 + x / 100)); } }
-  for (let y = 1; y <= Y; y++) { const c = y === crash, rs = [0, 3, 4 + u(-1.5, 1.5) + (c ? 5 : 0), 3 + u(-15, 15) + (c ? 14 : 0), 5.5 + u(-5, 5) + (c ? -14 : 0)];
+  for (let y = 1; y <= Y; y++) { const c = y === crash, rs = [0, 3, 4 + u(-1.5, 1.5) + (c ? 5 : 0), 3 + u(-15, 15) + (c ? 14 : 0), y === 1 ? (black ? 100 : -100) : 0];
     rs.forEach((x, k) => { ret[30 + k].push(x); val[30 + k].push(val[30 + k][y - 1] * (1 + x / 100)); });
     let sum = 0; for (let i = 0; i < 30; i++) sum += val[i][y]; val[MKT].push(sum / 30); ret[MKT].push((val[MKT][y] / val[MKT][y - 1] - 1) * 100); }
   const pc = x => (x >= 0 ? '+' : '') + Math.round(x) + '%', news = [''];
   for (let y = 1; y <= Y; y++) { const sec = SECTORS.map((n, s) => { let a = 0, b = 0; for (let i = s * 5; i < s * 5 + 5; i++) { a += val[i][y - 1]; b += val[i][y]; } return [n, a > 0 ? (b / a - 1) * 100 : 0]; }).sort((a, b) => b[1] - a[1]);
     const gone = bust.filter(b => b.year === y).map(b => OPTS[b.i].name);
-    news.push({ head: (y === crash ? 'The whole market fell: companies ' : 'Companies ') + pc(ret[MKT][y - 1]) + ' on average.', detail: 'Best: ' + sec[0][0] + ' ' + pc(sec[0][1]) + '. Worst: ' + sec[5][0] + ' ' + pc(sec[5][1]) + '.', gone: gone.length ? gone.join(' and ') + ' went bankrupt: every 1,000 in ' + (gone.length > 1 ? 'them' : 'it') + ' is gone.' : '' }); }
-  return { val, ret, crash, bust, news }; }
+    news.push({ head: (y === crash ? 'The whole market fell: companies ' : 'Companies ') + pc(ret[MKT][y - 1]) + ' on average.', detail: 'Best: ' + sec[0][0] + ' ' + pc(sec[0][1]) + '. Worst: ' + sec[5][0] + ' ' + pc(sec[5][1]) + '.', gone: gone.length ? gone.join(' and ') + ' went bankrupt: every 1,000 in ' + (gone.length > 1 ? 'them' : 'it') + ' is gone.' : '', wheel: y === 1 ? (black ? 'The roulette wheel stopped on black: every 1,000 on it doubled.' : 'The roulette wheel stopped on red: every 1,000 on black is gone.') : '', won: black }); }
+  return { val, ret, crash, bust, news, black }; }
 const soloCode = (name, c) => 'I:' + c.map((n, i) => B36[i].repeat(n)).join('') + ' ' + name;
 function soloFromCode(code) { const m = /^I:([0-9a-z]{10}) (.*)$/.exec(code || ''); if (!m) return null; const c = OPTS.map(() => 0); for (const ch of m[1]) c[B36.indexOf(ch)]++; return { name: m[2].trim().slice(0, 24) || 'Someone', c }; }
 const soloSeries = (c, mk) => mk.val[0].map((_, y) => c.reduce((n, k, i) => n + k * 1000 * mk.val[i][y], 0));
@@ -2611,11 +2612,11 @@ const soloKinds = c => c.filter(n => n > 0).length;                      // how 
 const soloSpread = c => soloKinds(c) + (c[MKT] > 0 ? 5 : 0);               // the fund is already a bit of everything
 const soloHolds = c => c.map((n, i) => n ? OPTS[i].name + (n > 1 ? ' ×' + n : '') : '').filter(Boolean).join(', ');
 let FUT = null;                                                           // 200 other futures, drawn once
-function soloFutures(c, n) { if (!FUT) FUT = Array.from({ length: 200 }, (_, k) => market('future-' + k).val.map(v => v[SOLO_YEARS])); const all = FUT.slice(0, n || 200).map(f => c.reduce((s, k, i) => s + k * 1000 * f[i], 0)).sort((a, b) => a - b), q = p => all[Math.min(all.length - 1, Math.floor(p * all.length))];
+function soloFutures(c, n) { if (!FUT) FUT = Array.from({ length: 200 }, (_, k) => { const f = market('future-' + k).val.map(v => v[SOLO_YEARS]); f[BLACK] = (k * 73) % 200 < 97 ? 2 : 0; return f; }); /* black wins in exactly 97 of the 200: the wheel's true odds, 18 in 37 */ const all = FUT.slice(0, n || 200).map(f => c.reduce((s, k, i) => s + k * 1000 * f[i], 0)).sort((a, b) => a - b), q = p => all[Math.min(all.length - 1, Math.floor(p * all.length))];
   return { min: all[0], p10: q(0.1), p50: q(0.5), p90: q(0.9), max: all[all.length - 1], below: all.filter(x => x < SOLO_START).length / all.length }; }
 const soloPicks = o => { const c = OPTS.map(() => 0); Object.keys(o).forEach(k => c[+k] = o[k]); return c; };
-const EXAMPLE_PEOPLE = () => [['Rami', { 1: 10 }], ['Lea', { 0: 5, 4: 5 }], ['Karim', { 0: 2, 1: 2, 2: 2, 3: 2, 4: 2 }], ['Maya', { 1: 1, 5: 1, 7: 1, 10: 1, 13: 1, 15: 1, 19: 1, 20: 1, 26: 1, 28: 1 }], ['Noor', { 35: 10 }], ['Jad', { 35: 5, 32: 2, 33: 2, 30: 1 }], ['Tala', { 30: 10 }], ['Sami', { 33: 10 }]].map(([name, o], k) => ({ key: 'ex' + k, name, c: soloPicks(o) }));
-if (typeof module !== 'undefined') module.exports = { SECTORS, OPTS, MKT, SOLO_YEARS, SOLO_START, market, soloCode, soloFromCode, soloSeries, soloKinds, soloSpread, soloHolds, soloFutures, EXAMPLE_PEOPLE, RET, RET2, SAVE, PLAN, PLACES, EVENTS, money, blankTeam, teamCode, teamFromCode, planText, answer, simulate, EXAMPLES, QUIZ, quizValid, quizResult };
+const EXAMPLE_PEOPLE = () => [['Rami', { 1: 10 }], ['Lea', { 0: 5, 4: 5 }], ['Karim', { 0: 2, 1: 2, 2: 2, 3: 2, 4: 2 }], ['Maya', { 1: 1, 5: 1, 7: 1, 10: 1, 13: 1, 15: 1, 19: 1, 20: 1, 26: 1, 28: 1 }], ['Noor', { 35: 10 }], ['Jad', { 35: 5, 32: 2, 33: 2, 30: 1 }], ['Tala', { 30: 10 }], ['Sami', { 33: 10 }], ['Ziad', { 34: 10 }]].map(([name, o], k) => ({ key: 'ex' + k, name, c: soloPicks(o) }));
+if (typeof module !== 'undefined') module.exports = { SECTORS, OPTS, MKT, BLACK, SOLO_YEARS, SOLO_START, market, soloCode, soloFromCode, soloSeries, soloKinds, soloSpread, soloHolds, soloFutures, EXAMPLE_PEOPLE, RET, RET2, SAVE, PLAN, PLACES, EVENTS, money, blankTeam, teamCode, teamFromCode, planText, answer, simulate, EXAMPLES, QUIZ, quizValid, quizResult };
 
 </script>
 <script>
@@ -2635,7 +2636,10 @@ if (typeof document !== 'undefined') (function () {
   let state = fresh(), live = null, es = null, linked = false, timer = null;
   const save = () => store.set('inv.state', state), view = () => document.querySelector('.view.on')?.id;
 
-  function route() { const h = location.hash.slice(1), jm = /^join=([a-z0-9]{6,20})$/.exec(h), qm = /^quiz=([a-z0-9]{6,20})$/.exec(h), im = /^invest=([a-z0-9]{6,20})$/.exec(h), v = jm ? 'join' : qm ? 'quizme' : im ? 'invest' : h === 'run' ? 'run' : h === 'teams' ? 'teams' : h === 'solo' ? 'solo' : 'quiz';
+  function route() { const h = location.hash.slice(1), jm = /^join=([a-z0-9]{6,20})$/.exec(h), qm = /^quiz=([a-z0-9]{6,20})$/.exec(h), im = /^invest=([a-z0-9]{6,20})$/.exec(h), hm = /^host=([a-z0-9]{6,20})$/.exec(h), v = jm ? 'join' : qm ? 'quizme' : im ? 'invest' : h === 'run' ? 'run' : h === 'teams' ? 'teams' : h === 'solo' ? 'solo' : 'quiz';
+    if (hm) { const cur = store.get('inv.live'); stop(); soloStop(); if (es) { es.close(); es = null; }   // the leader's link from the slides: always the same room, so the codes on the slides keep working
+      if (!cur || cur.session !== hm[1]) { store.set('inv.live', { session: hm[1], seen: [], quiz: {}, round: 1, solo: { people: {}, seed: null, year: 0 }, fixed: true }); state = fresh(); save(); } else if (!cur.fixed) { cur.fixed = true; store.set('inv.live', cur); }
+      live = null; location.replace('#quiz'); return; }
     document.body.classList.toggle('phone', !!(jm || qm || im)); if (v !== 'solo') soloStop();
     document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === v));
     document.querySelectorAll('nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -2680,8 +2684,10 @@ if (typeof document !== 'undefined') (function () {
   $('bigQr').onclick = $('qrBox').onclick = () => showQr(true); $('bigQuizQr').onclick = $('qqrBox').onclick = () => showQr(true, true); $('closeQr').onclick = () => showQr(false);
   const copy = (btn, msg, url) => $(btn).onclick = async () => { try { await navigator.clipboard.writeText(url()); $(msg).textContent = 'Copied.'; } catch (e) { $(msg).textContent = 'Select the link and copy it by hand.'; } };
   copy('copyJoin', 'copyJoinMsg', joinUrl); copy('copyQuiz', 'copyQuizMsg', quizUrl);
-  $('newSession').onclick = e => { const b = e.currentTarget; if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Press again: clears everyone and makes new codes'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'New session'; }, 5000); return; }
-    b.dataset.sure = ''; b.textContent = 'New session'; stop(); soloStop(); if (es) { es.close(); es = null; } live = null; store.set('inv.live', null); state = fresh(); save(); listen(); $('joinUrl').textContent = ''; $('quizUrl').textContent = ''; teamsView(); };
+  $('newSession').onclick = async e => { const b = e.currentTarget, keep = live && live.fixed ? live.session : null; if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = keep ? 'Press again: clears everyone (the codes stay the same)' : 'Press again: clears everyone and makes new codes'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'New session'; }, 5000); return; }
+    b.dataset.sure = ''; b.textContent = 'New session'; stop(); soloStop(); if (es) { es.close(); es = null; } clearInterval(listen.t); live = null;
+    if (keep) { b.disabled = true; try { const all = await (await fetch(gameUrl(keep) + '.json')).json() || {}; await Promise.all(Object.keys(all).map(k => fetch(gameUrl(keep) + '/' + k + '.json', { method: 'DELETE' }))); } catch (x) {} b.disabled = false; store.set('inv.live', { session: keep, seen: [], quiz: {}, round: 1, solo: { people: {}, seed: null, year: 0 }, fixed: true }); } else store.set('inv.live', null);
+    state = fresh(); save(); listen(); $('joinUrl').textContent = ''; $('quizUrl').textContent = ''; teamsView(); };
 
   // ---------- leader: the quiz ----------
   const riskClass = l => l === 'Risk taker' ? 'risk' : l === 'Careful' ? 'careful' : '';
@@ -2871,7 +2877,7 @@ if (typeof document !== 'undefined') (function () {
     $('soloBoard').innerHTML = SECTORS.map(x => '<div class="sh6">' + x + '</div>').join('') + [0, 1, 2, 3, 4].map(r => SECTORS.map((_, c) => tile(c * 5 + r)).join('')).join('') + '<div class="sh6" style="grid-column:1/-1;margin-top:6px">Other places</div>' + [30, 31, 32, 33, 34, 35].map(tile).join('');
     soloNews(); soloPaint(); soloEndView(); soloButtons(); }
   function soloNews() { const s = live.solo, y = s.year, box = $('soloNews'); $('soloYear').textContent = !s.seed ? 'Before the market opens' : y === 0 ? 'The market opens' : 'Year ' + y; $('soloSub').textContent = s.seed && y ? 'of ' + SOLO_YEARS : '';
-    box.innerHTML = !s.seed ? '<span class="muted">Everyone holds 10,000. Press Start the market when the choices are in.</span>' : y === 0 ? '<span class="muted">Ten years, one at a time.</span>' : '<div class="hl">' + esc(sMk.news[y].head) + ' <span class="muted">' + esc(sMk.news[y].detail) + '</span></div>' + (sMk.news[y].gone ? '<div class="bad">' + esc(sMk.news[y].gone) + '</div>' : ''); }
+    box.innerHTML = !s.seed ? '<span class="muted">Everyone holds 10,000. Press Start the market when the choices are in.</span>' : y === 0 ? '<span class="muted">Ten years, one at a time.</span>' : '<div class="hl">' + esc(sMk.news[y].head) + ' <span class="muted">' + esc(sMk.news[y].detail) + '</span></div>' + (sMk.news[y].gone ? '<div class="bad">' + esc(sMk.news[y].gone) + '</div>' : '') + (sMk.news[y].wheel ? '<div' + (sMk.news[y].won ? '' : ' class="bad"') + '><b>' + esc(sMk.news[y].wheel) + '</b></div>' : ''); }
   function soloPaint() { if (!sPeople.length || !$('sb0')) return; const y = sDisp, vals = sSeries.map(a => lerp(a, y)), max = Math.max(20000, ...vals) * 1.04, order = vals.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
     order.forEach(([v, k], rank) => { const el = $('sb' + k), bar = el.querySelector('i'); el.style.top = (rank * sRow) + 'px'; bar.style.width = (v / max * 100) + '%'; bar.className = v < SOLO_START - 0.5 ? 'low' : ''; el.querySelector('em').style.left = (SOLO_START / max * 100) + '%'; el.querySelector('b').textContent = money(v); });
     OPTS.forEach((_, i) => { const el = $('tl' + i), m = sMk ? lerp(sMk.val[i], y) : 1, gone = m < 0.0005; el.classList.toggle('gone', gone); el.querySelector('span').textContent = gone ? 'gone' : money(m * 1000);
