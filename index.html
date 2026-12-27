@@ -80,13 +80,31 @@ body.phone .top{display:none}body.phone .wrap{max-width:600px;padding-bottom:150
 .qzbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:14px}.qzbar i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .3s}
 .riskline{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--accent),var(--line),var(--warn));margin:26px 0 6px}.riskline b{position:absolute;top:-7px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--ink);border:4px solid var(--surface);transition:left .9s}
 .riskends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+/* the 10,000 */
+.solostage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;margin-top:14px}@media (max-width:980px){.solostage{grid-template-columns:1fr}}.solostage h3{font-size:15px;color:var(--muted);font-family:var(--body);font-weight:600;margin-bottom:8px}
+#soloBars{position:relative}.sb{position:absolute;left:0;right:0;display:grid;grid-template-columns:104px minmax(0,1fr) 74px;gap:8px;align-items:center;transition:top .45s;font-size:14px}
+.sb .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sb .tr{position:relative;height:16px}.sb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--accent)}.sb .tr i.low{background:var(--warn)}
+.sb .tr em{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);opacity:.5}.sb b{text-align:right}
+#soloBoard{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.tile{display:flex;flex-direction:column;justify-content:space-between}.tile div{display:flex;justify-content:space-between;align-items:baseline;gap:4px}.sh6{font-weight:700;font-size:13px;color:var(--muted);padding:0 2px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:5px 7px;min-width:0;background:var(--surface)}.tile b{display:block;font-size:12.5px;line-height:1.2;overflow-wrap:anywhere}.tile span{font-size:15px;font-weight:700}.tile small{color:var(--muted);font-size:11px}
+.tile.gone span{color:var(--warn)}.tile.gone b{text-decoration:line-through}
+#soloNews{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);min-height:58px}#soloNews .hl{font-size:19px;font-weight:600}#soloNames{margin-top:6px}#soloNames button{padding:0 6px;border-radius:6px;font-size:13px;color:var(--muted)}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}@media (max-width:820px){.stat3{grid-template-columns:1fr}}.stat{background:var(--bg);border-radius:12px;padding:12px}.stat small{color:var(--muted);font-weight:600}.stat b{display:block;font:700 22px var(--display);margin-top:2px}
+#soloEnd,#soloFut{margin-top:12px;animation:pop .45s both}
+.fr{display:grid;grid-template-columns:170px minmax(0,1fr) 170px;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.fr .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis}.fr .nm small{display:block;font-weight:400;color:var(--muted)}
+.fr .tr{position:relative;height:24px}.fr .tr i{position:absolute;top:6px;height:12px;border-radius:4px;background:var(--accent);opacity:.6}.fr .tr u{position:absolute;top:1px;bottom:1px;width:3px;margin-left:-1px;background:var(--ink)}
+.fr .tr s{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--s2);border:2px solid var(--surface)}.fr .tr s.off{border-radius:3px}.fr .tr em{position:absolute;top:-6px;bottom:-6px;width:1px;background:var(--muted);opacity:.7}
+.fr.ref .nm{font-style:italic;font-weight:400}.fr>span:last-child{text-align:right}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:12px!important}.it{position:relative;min-width:0}.it .add{width:100%;height:100%;min-height:74px;text-align:left;padding:9px 38px 9px 12px;border-radius:12px;border:2px solid color-mix(in srgb,var(--sec) 30%,var(--surface));background:var(--surface);font-weight:400}
+.it .add b{display:block}.it .add small{display:block;color:var(--muted)}.it .amt{display:block;font-weight:700}.it.on .add{background:var(--sec);border-color:var(--sec);color:#fff}.it.on .add small{color:#fff}
+.it .less{display:none;position:absolute;right:6px;top:6px;width:30px;height:30px;padding:0;border-radius:50%;font-size:20px;line-height:1;color:#14241f;background:#fff;border-color:#fff}.it.on .less{display:block}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="top">
-  <div><h1>Twenty years: the value of investing</h1><div class="muted">A risk quiz for each person, a plan for each team, then twenty years raced on one chart.</div></div>
-  <nav aria-label="Steps"><a href="#quiz" data-v="quiz">1. Quiz</a><a href="#teams" data-v="teams">2. Teams</a><a href="#run" data-v="run">3. The race</a></nav>
+  <div><h1>Twenty years: the value of investing</h1><div class="muted">A risk quiz for each person, a team race through twenty years, then 10,000 each to invest alone.</div></div>
+  <nav aria-label="Steps"><a href="#quiz" data-v="quiz">1. Quiz</a><a href="#teams" data-v="teams">2. Teams</a><a href="#run" data-v="run">3. The race</a><a href="#solo" data-v="solo">4. 10,000 each</a></nav>
 </div>
 
 <section id="quiz" class="view">
@@ -129,6 +147,26 @@ body.phone .top{display:none}body.phone .wrap{max-width:600px;padding-bottom:150
  <div class="card" style="margin-top:12px"><h3>Year by year</h3><div id="years"></div></div>
 </section>
 
+<section id="solo" class="view">
+ <div class="card"><div class="liveGrid">
+  <button id="sqrBox" class="qrBox" aria-label="Show the code full screen"></button>
+  <div><h2>The last game: 10,000 each, one phone per person</h2>
+   <p class="muted" style="margin:6px 0">Everyone plays alone. Each person gets 10,000 and puts it, 1,000 at a time, into any of 36 places: 30 invented companies, gold, government bonds, a property fund, a savings account, cash at home, or a fund that holds a bit of every company. Then the market plays ten years.</p>
+   <div class="joinUrl" id="soloUrl"></div>
+   <div class="bar"><button id="copySolo">Copy the link</button><button id="bigSoloQr">Show the code full screen</button><span id="copySoloMsg" class="muted" role="status"></span></div>
+   <div id="soloCount" role="status"></div><div id="soloNames"></div></div></div></div>
+ <div class="card" style="margin-top:12px">
+  <div class="top" style="padding-bottom:0"><div><span class="age num" id="soloYear"></span> <span class="muted" id="soloSub"></span> <span id="soloEx" class="tag">Example people: the first person to join replaces them</span></div>
+   <div class="controls"><button id="soloPlay" class="primary" style="font-size:18px;padding:9px 26px">Start the market</button><button id="soloAgain">Another future</button><button id="soloOpen">Open for changes</button></div></div>
+  <div id="soloNews" role="status"></div>
+  <div class="solostage"><div><h3>Everyone's 10,000 now</h3><div id="soloBars"></div></div>
+   <div><h3>What 1,000 is worth now in each of the 36 places</h3><div id="soloBoard"></div><p class="muted small" style="margin:8px 0 0">The small number is how many 1,000s the room put there.</p></div></div>
+ </div>
+ <div id="soloEnd" class="card" hidden></div>
+ <div id="soloFut" class="card" hidden></div>
+ <details class="card" style="margin-top:12px"><summary><b>How this game counts</b></summary><p class="muted">Every company is invented. Each time the market starts, a new future is drawn that nobody can know in advance: one year in which everything falls, one group of companies that does well and one that does badly, two companies that soar, and three that go bankrupt. The whole market fund is simply the average of all 30 companies. Cash stays flat, the savings account earns 3% a year, bonds about 4%, and gold and property move on their own. "Another future" keeps everyone's choices and draws a different market. The numbers are made to show what spreading money does; they are not a forecast and not advice.</p></details>
+</section>
+
 <section id="quizme" class="view">
  <div id="qzIntro"><h1 class="pgt">Careful or risk taker?</h1><p class="muted" style="margin:6px 0 0">Five quick questions. No right or wrong answers: pick what you would really do.</p>
   <div class="namecard"><label for="qzName">Your first name or nickname</label><input id="qzName" type="text" maxlength="24" autocomplete="off" placeholder="Your name"></div>
@@ -151,6 +189,15 @@ body.phone .top{display:none}body.phone .wrap{max-width:600px;padding-bottom:150
  <div id="jLive" hidden></div>
 </section>
 </div>
+<section id="invest" class="view">
+ <div id="iPick">
+  <h1 class="pgt">Your 10,000</h1>
+  <div class="namecard"><label for="iName">Your first name or nickname</label><input id="iName" type="text" maxlength="24" autocomplete="off" placeholder="Your name"><p>You have 10,000 to invest for ten years. Tap a place to put 1,000 there; tap again to add more. Put it all in one place or spread it over ten. Nobody knows which company will win.</p></div>
+  <div id="iForm"></div>
+  <div class="jbar"><div><div class="pips" id="iPips" style="--sec:var(--accent);padding-top:0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span id="iLeft" class="num" style="margin-left:6px"></span></div><div id="iMsg" role="status"></div><button id="iSend" class="primary">Send my choices</button></div></div>
+ </div>
+ <div id="iLive" hidden></div>
+</section>
 <div id="overlay" hidden><button id="closeQr">Close</button><h2 id="overlayTitle"></h2><div id="bigQrBox"></div><div class="joinUrl" id="bigUrl" style="background:#f1f5f3"></div></div>
 <div id="toast" role="status" hidden></div>
 
@@ -2527,7 +2574,47 @@ const QUIZ = [
 const QRISK = { 'Risk taker': 'You go for the chance. Watch the "sure things": not every chance is an investment.', Balanced: 'You weigh a chance before you take it. Watch what you do when the market falls.', Careful: 'You keep your money safe. Watch that it does not just sit there: money that never takes a chance does not grow.' };
 const quizValid = a => typeof a === 'string' && a.length === QUIZ.length && QUIZ.every((x, i) => 'ABCD'.indexOf(a[i]) >= 0 && 'ABCD'.indexOf(a[i]) < x.o.length);
 function quizResult(a) { const pts = QUIZ.reduce((n, x, i) => n + x.o['ABCD'.indexOf(a[i])][1], 0), risk = Math.round(pts / (3 * QUIZ.length) * 100), label = risk >= 67 ? 'Risk taker' : risk >= 34 ? 'Balanced' : 'Careful'; return { risk, label, text: QRISK[label] }; }
-if (typeof module !== 'undefined') module.exports = { RET, RET2, SAVE, PLAN, PLACES, EVENTS, money, blankTeam, teamCode, teamFromCode, planText, answer, simulate, EXAMPLES, QUIZ, quizValid, quizResult };
+/* ---------- the 10,000: one person, ten parts of 1,000, 36 places to put them ---------- */
+const SECTORS = ['Tech', 'Energy', 'Health', 'Food', 'Money', 'Fun'];
+const COMPANIES = [['Nimbo', 'cloud storage'], ['PixelForge', 'game engines'], ['Quarky Chips', 'computer chips'], ['ByteBridge', 'internet cables'], ['RoboNest', 'home robots'],
+  ['SunPatch', 'solar panels'], ['DeepWell Oil', 'oil and gas'], ['VoltWay', 'car chargers'], ['BlueGust', 'wind farms'], ['GridLoop', 'power lines'],
+  ['MediMint', 'pharmacies'], ['VitaSprout', 'vitamins'], ['CareHive', 'clinics'], ['GeneLeaf', 'new medicines'], ['PillPal', 'health apps'],
+  ['CrunchBox', 'snacks'], ['GoldenLoaf', 'bakeries'], ['ZestPop', 'soft drinks'], ['Teta\'s Kitchen', 'restaurants'], ['CocoaBay', 'chocolate'],
+  ['PennyBank', 'a bank'], ['SafeNest', 'insurance'], ['PayLoop', 'a payment app'], ['CoinHarbor', 'crypto trading'], ['TrustTree', 'loans'],
+  ['JetJoy', 'an airline'], ['PlayVerse', 'online games'], ['StreamHut', 'films and series'], ['WanderInn', 'hotels'], ['GoalArena', 'sports clubs']];
+const OTHERS = [['Cash at home', 'never grows, never falls'], ['Savings account', 'about 3% a year'], ['Government bonds', 'a loan to the state'], ['Gold', 'goes its own way'], ['Property fund', 'a share in many buildings'], ['Whole market fund', 'a bit of all 30 companies']];
+const OPTS = [...COMPANIES.map((c, i) => ({ name: c[0], sub: c[1], group: SECTORS[i / 5 | 0] })), ...OTHERS.map(o => ({ name: o[0], sub: o[1], group: 'Other places' }))];
+const B36 = '0123456789abcdefghijklmnopqrstuvwxyz', SOLO_YEARS = 10, SOLO_START = 10000, MKT = 35;
+function rng(seed) { let h = 1779033703 ^ seed.length; for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } let a = h >>> 0;
+  return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// One possible future. val[i][y] is what 1 put into place i is worth after y years. Nobody can know it before it is drawn.
+function market(seed) { const r = rng(String(seed)), u = (a, b) => a + (b - a) * r(), pick = n => Math.floor(r() * n), shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = pick(i + 1);[a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const Y = SOLO_YEARS, crash = 3 + pick(5), m = Array.from({ length: Y }, (_, y) => y + 1 === crash ? u(-28, -18) : y === crash ? u(12, 20) : u(3, 13));
+  const sd = shuffle([5, 3, 1, -1, -3, -7]), badYear = 2 + pick(8), sn = SECTORS.map(() => Array.from({ length: Y }, () => u(-10, 10)));
+  const fate = shuffle([22, 22, 8, 8, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, -5, -5, -5, -5, -5, -5, -5, -5, -12, -12, -12, -12, 'x', 'x', 'x']), bust = [];
+  const val = OPTS.map(() => [1]), ret = OPTS.map(() => []);
+  for (let i = 0; i < 30; i++) { const s = i / 5 | 0, gone = fate[i] === 'x' ? 3 + pick(7) : 0; if (gone) bust.push({ i, year: gone });
+    for (let y = 1; y <= Y; y++) { let x = m[y - 1] + sd[s] + sn[s][y - 1] + (sd[s] === -7 && y === badYear ? -22 : 0) + (gone ? -10 : fate[i]) + u(-12, 12); x = Math.max(-80, Math.min(150, x)); if (gone && y >= gone) x = -100; ret[i].push(x); val[i].push(val[i][y - 1] * (1 + x / 100)); } }
+  for (let y = 1; y <= Y; y++) { const c = y === crash, rs = [0, 3, 4 + u(-1.5, 1.5) + (c ? 5 : 0), 3 + u(-15, 15) + (c ? 14 : 0), 5.5 + u(-5, 5) + (c ? -14 : 0)];
+    rs.forEach((x, k) => { ret[30 + k].push(x); val[30 + k].push(val[30 + k][y - 1] * (1 + x / 100)); });
+    let sum = 0; for (let i = 0; i < 30; i++) sum += val[i][y]; val[MKT].push(sum / 30); ret[MKT].push((val[MKT][y] / val[MKT][y - 1] - 1) * 100); }
+  const pc = x => (x >= 0 ? '+' : '') + Math.round(x) + '%', news = [''];
+  for (let y = 1; y <= Y; y++) { const sec = SECTORS.map((n, s) => { let a = 0, b = 0; for (let i = s * 5; i < s * 5 + 5; i++) { a += val[i][y - 1]; b += val[i][y]; } return [n, a > 0 ? (b / a - 1) * 100 : 0]; }).sort((a, b) => b[1] - a[1]);
+    const gone = bust.filter(b => b.year === y).map(b => OPTS[b.i].name);
+    news.push({ head: (y === crash ? 'The whole market fell: companies ' : 'Companies ') + pc(ret[MKT][y - 1]) + ' on average.', detail: 'Best: ' + sec[0][0] + ' ' + pc(sec[0][1]) + '. Worst: ' + sec[5][0] + ' ' + pc(sec[5][1]) + '.', gone: gone.length ? gone.join(' and ') + ' went bankrupt: every 1,000 in ' + (gone.length > 1 ? 'them' : 'it') + ' is gone.' : '' }); }
+  return { val, ret, crash, bust, news }; }
+const soloCode = (name, c) => 'I:' + c.map((n, i) => B36[i].repeat(n)).join('') + ' ' + name;
+function soloFromCode(code) { const m = /^I:([0-9a-z]{10}) (.*)$/.exec(code || ''); if (!m) return null; const c = OPTS.map(() => 0); for (const ch of m[1]) c[B36.indexOf(ch)]++; return { name: m[2].trim().slice(0, 24) || 'Someone', c }; }
+const soloSeries = (c, mk) => mk.val[0].map((_, y) => c.reduce((n, k, i) => n + k * 1000 * mk.val[i][y], 0));
+const soloKinds = c => c.filter(n => n > 0).length;                      // how many different places hold money
+const soloSpread = c => soloKinds(c) + (c[MKT] > 0 ? 5 : 0);               // the fund is already a bit of everything
+const soloHolds = c => c.map((n, i) => n ? OPTS[i].name + (n > 1 ? ' ×' + n : '') : '').filter(Boolean).join(', ');
+let FUT = null;                                                           // 200 other futures, drawn once
+function soloFutures(c, n) { if (!FUT) FUT = Array.from({ length: 200 }, (_, k) => market('future-' + k).val.map(v => v[SOLO_YEARS])); const all = FUT.slice(0, n || 200).map(f => c.reduce((s, k, i) => s + k * 1000 * f[i], 0)).sort((a, b) => a - b), q = p => all[Math.min(all.length - 1, Math.floor(p * all.length))];
+  return { min: all[0], p10: q(0.1), p50: q(0.5), p90: q(0.9), max: all[all.length - 1], below: all.filter(x => x < SOLO_START).length / all.length }; }
+const soloPicks = o => { const c = OPTS.map(() => 0); Object.keys(o).forEach(k => c[+k] = o[k]); return c; };
+const EXAMPLE_PEOPLE = () => [['Rami', { 1: 10 }], ['Lea', { 0: 5, 4: 5 }], ['Karim', { 0: 2, 1: 2, 2: 2, 3: 2, 4: 2 }], ['Maya', { 1: 1, 5: 1, 7: 1, 10: 1, 13: 1, 15: 1, 19: 1, 20: 1, 26: 1, 28: 1 }], ['Noor', { 35: 10 }], ['Jad', { 35: 5, 32: 2, 33: 2, 30: 1 }], ['Tala', { 30: 10 }], ['Sami', { 33: 10 }]].map(([name, o], k) => ({ key: 'ex' + k, name, c: soloPicks(o) }));
+if (typeof module !== 'undefined') module.exports = { SECTORS, OPTS, MKT, SOLO_YEARS, SOLO_START, market, soloCode, soloFromCode, soloSeries, soloKinds, soloSpread, soloHolds, soloFutures, EXAMPLE_PEOPLE, RET, RET2, SAVE, PLAN, PLACES, EVENTS, money, blankTeam, teamCode, teamFromCode, planText, answer, simulate, EXAMPLES, QUIZ, quizValid, quizResult };
 
 </script>
 <script>
@@ -2547,14 +2634,14 @@ if (typeof document !== 'undefined') (function () {
   let state = fresh(), live = null, es = null, linked = false, timer = null;
   const save = () => store.set('inv.state', state), view = () => document.querySelector('.view.on')?.id;
 
-  function route() { const h = location.hash.slice(1), jm = /^join=([a-z0-9]{6,20})$/.exec(h), qm = /^quiz=([a-z0-9]{6,20})$/.exec(h), v = jm ? 'join' : qm ? 'quizme' : h === 'run' ? 'run' : h === 'teams' ? 'teams' : 'quiz';
-    document.body.classList.toggle('phone', !!(jm || qm));
+  function route() { const h = location.hash.slice(1), jm = /^join=([a-z0-9]{6,20})$/.exec(h), qm = /^quiz=([a-z0-9]{6,20})$/.exec(h), im = /^invest=([a-z0-9]{6,20})$/.exec(h), v = jm ? 'join' : qm ? 'quizme' : im ? 'invest' : h === 'run' ? 'run' : h === 'teams' ? 'teams' : h === 'solo' ? 'solo' : 'quiz';
+    document.body.classList.toggle('phone', !!(jm || qm || im)); if (v !== 'solo') soloStop();
     document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === v));
     document.querySelectorAll('nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    if (jm) { stop(); joinView(jm[1]); return; } if (qm) { stop(); quizMe(qm[1]); return; }
-    listen(); if (v === 'run') draw('intro'); else { stop(); if (v === 'teams') teamsView(); else quizView(); } }
+    if (jm) { stop(); joinView(jm[1]); return; } if (qm) { stop(); quizMe(qm[1]); return; } if (im) { stop(); investView(im[1]); return; }
+    listen(); if (v === 'run') draw('intro'); else { stop(); if (v === 'teams') teamsView(); else if (v === 'solo') soloView(); else quizView(); } }
   addEventListener('hashchange', route);
-  const refresh = () => { const v = view(); if (v === 'teams') teamsView(); else if (v === 'run') draw(); else if (v === 'quiz') quizView(); };
+  const refresh = () => { const v = view(); if (v === 'teams') teamsView(); else if (v === 'run') draw(); else if (v === 'quiz') quizView(); else if (v === 'solo') soloView(); };
 
   // ---------- leader: listening to phones, telling phones what is happening ----------
   const openIdx = () => state.future ? -1 : EVENTS.findIndex((e, i) => e.year === state.year && state.closed <= i);
@@ -2562,8 +2649,9 @@ if (typeof document !== 'undefined') (function () {
   const castNow = () => { const i = openIdx(); cast(i >= 0 && !state.reveal ? i : state.year >= 20 ? 'end' : state.year > 0 ? 'run' : '-'); };
   const plansOk = () => state.teams.every(t => t.cash + t.bank + t.inv === 10);
   function resetRace() { stop(); state.year = 0; state.closed = 0; state.reveal = false; state.future = false; if (!state.example) state.teams.forEach(t => t.ev = '-----'); if (live) { live.round++; store.set('inv.live', live); } save(); cast('-'); }
-  function handle(key, v) { if (key === '_live' || !v || typeof v.code !== 'string' || v.code.length > 80) return; const stamp = key + ':' + v.at; if (live.seen.includes(stamp)) return; live.seen.push(stamp); if (live.seen.length > 800) live.seen.splice(0, 300); store.set('inv.live', live);
+  function handle(key, v) { if (key[0] === '_' || !v || typeof v.code !== 'string' || v.code.length > 80) return; const stamp = key + ':' + v.at; if (live.seen.includes(stamp)) return; live.seen.push(stamp); if (live.seen.length > 800) live.seen.splice(0, 300); store.set('inv.live', live);
     if (v.code.startsWith('Q:')) { const m = /^Q:([A-D]+) (.*)$/.exec(v.code); if (!m || !quizValid(m[1])) return; const name = m[2].trim().slice(0, 24) || 'Someone'; live.quiz[key] = { name, ans: m[1], at: typeof v.at === 'number' ? v.at : Date.now() }; store.set('inv.live', live); if (view() === 'quiz') quizView(); toast(name + ' finished the quiz'); return; }
+    if (v.code.startsWith('I:')) { soloHandle(key, v); return; }
     const t = teamFromCode(v.code); if (!t) return; const k = state.example ? -1 : state.teams.findIndex(x => x.key === key);
     const unique = skip => { const b = t.name; let n = 2; while (state.teams.some((x, i) => i !== skip && same(x.name, t.name))) t.name = b + ' ' + n++; };   // two phones may pick the same team name
     if (k < 0) {   // a phone we have not seen
@@ -2576,7 +2664,7 @@ if (typeof document !== 'undefined') (function () {
     const i = openIdx(); if (i >= 0 && !state.reveal && 'ABC'.includes(t.ev[i]) && cur.ev[i] !== t.ev[i]) { const ev = cur.ev.split(''); ev[i] = t.ev[i]; cur.ev = ev.join(''); save(); if (view() === 'run') decideView(); } }
   const handleAll = o => { if (o && typeof o === 'object') Object.keys(o).forEach(k => handle(k, o[k])); };
   async function poll() { try { const r = await fetch(gameUrl(live.session) + '.json'); if (r.ok) { handleAll(await r.json()); if (!linked) { linked = true; liveView(); } } } catch (e) {} }
-  function listen() { if (!live) { live = store.get('inv.live'); if (!live || !live.session || !live.quiz) live = { session: newId(), seen: [], quiz: {}, round: 1 }; store.set('inv.live', live); castNow(); }
+  function listen() { if (!live) { live = store.get('inv.live'); if (!live || !live.session || !live.quiz) live = { session: newId(), seen: [], quiz: {}, round: 1 }; if (!live.solo || !live.solo.people) live.solo = { people: {}, seed: null, year: 0 }; store.set('inv.live', live); castNow(); castSolo(); }
     if (es) return; linked = false;
     try { es = new EventSource(gameUrl(live.session) + '.json'); es.onopen = () => { linked = true; liveView(); };
       es.addEventListener('put', e => { try { const d = JSON.parse(e.data); if (d.path === '/') handleAll(d.data); else if (d.path.split('/').length === 2) handle(d.path.slice(1), d.data); else poll(); } catch (x) {} });
@@ -2587,12 +2675,12 @@ if (typeof document !== 'undefined') (function () {
     if ($('joinUrl').textContent !== url) { $('joinUrl').textContent = url; try { $('qrBox').innerHTML = qrSvg(url); } catch (e) {} }
     $('liveStatus').innerHTML = dot + (linked ? 'Listening for teams.' : 'Not connected. Teams cannot join until this turns green.');
     const n = Object.keys(live.quiz).length; $('quizCount').innerHTML = dot + (n ? '<b>' + n + (n === 1 ? ' person has' : ' people have') + ' answered.</b>' : linked ? 'Listening for answers.' : 'Not connected yet.'); }
-  const showQr = (on, quiz) => { if (on) { const url = quiz ? quizUrl() : joinUrl(); $('overlayTitle').textContent = quiz ? 'Scan for the quiz: one phone per person' : 'Scan to join: one phone per team'; $('bigUrl').textContent = url; try { $('bigQrBox').innerHTML = qrSvg(url); } catch (e) {} } $('overlay').hidden = !on; };
+  const showQr = (on, quiz) => { if (on) { const url = quiz === 'solo' ? soloUrl() : quiz ? quizUrl() : joinUrl(); $('overlayTitle').textContent = quiz === 'solo' ? 'Scan for your 10,000: one phone per person' : quiz ? 'Scan for the quiz: one phone per person' : 'Scan to join: one phone per team'; $('bigUrl').textContent = url; try { $('bigQrBox').innerHTML = qrSvg(url); } catch (e) {} } $('overlay').hidden = !on; };
   $('bigQr').onclick = $('qrBox').onclick = () => showQr(true); $('bigQuizQr').onclick = $('qqrBox').onclick = () => showQr(true, true); $('closeQr').onclick = () => showQr(false);
   const copy = (btn, msg, url) => $(btn).onclick = async () => { try { await navigator.clipboard.writeText(url()); $(msg).textContent = 'Copied.'; } catch (e) { $(msg).textContent = 'Select the link and copy it by hand.'; } };
   copy('copyJoin', 'copyJoinMsg', joinUrl); copy('copyQuiz', 'copyQuizMsg', quizUrl);
   $('newSession').onclick = e => { const b = e.currentTarget; if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Press again: clears everyone and makes new codes'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'New session'; }, 5000); return; }
-    b.dataset.sure = ''; b.textContent = 'New session'; stop(); if (es) { es.close(); es = null; } live = null; store.set('inv.live', null); state = fresh(); save(); listen(); $('joinUrl').textContent = ''; $('quizUrl').textContent = ''; teamsView(); };
+    b.dataset.sure = ''; b.textContent = 'New session'; stop(); soloStop(); if (es) { es.close(); es = null; } live = null; store.set('inv.live', null); state = fresh(); save(); listen(); $('joinUrl').textContent = ''; $('quizUrl').textContent = ''; teamsView(); };
 
   // ---------- leader: the quiz ----------
   const riskClass = l => l === 'Risk taker' ? 'risk' : l === 'Careful' ? 'careful' : '';
@@ -2635,7 +2723,7 @@ if (typeof document !== 'undefined') (function () {
   $('stepBtn').onclick = () => { stop(); step(); };
   $('resetBtn').onclick = () => { resetRace(); draw(); };
   $('speed').onchange = () => { if (timer) { clearInterval(timer); timer = setInterval(step, +$('speed').value); } };
-  addEventListener('keydown', e => { if (e.key === 'Escape') showQr(false); if (view() !== 'run' || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); timer ? stop() : play(); } else if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); stop(); step(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') showQr(false); if (view() === 'solo' && e.key === ' ' && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) { e.preventDefault(); $('soloPlay').click(); return; } if (view() !== 'run' || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); timer ? stop() : play(); } else if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); stop(); step(); } });
   $('decide').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = openIdx(); if (i < 0) return;
     if (b.dataset.t != null) { const t = state.teams[+b.dataset.t], ev = t.ev.split(''); ev[i] = b.dataset.o; t.ev = ev.join(''); save(); decideView(); }
     else if (b.dataset.act === 'reveal') { state.teams.forEach(t => { if (!'ABC'.includes(t.ev[i])) { const ev = t.ev.split(''); ev[i] = EVENTS[i].def; t.ev = ev.join(''); } }); state.reveal = true; save(); cast('run'); decideView(); }
@@ -2672,7 +2760,7 @@ if (typeof document !== 'undefined') (function () {
     if (Y >= 20) { const done = state.future && disp >= 39.99, cols = r => '<td class="num">' + money(r.paid) + '</td><td class="num">' + money(r.earned) + '</td><td class="num">' + money(r.fun) + '</td>';
       fin.innerHTML = '<h2>' + (done ? 'At 60' : 'At 40') + '</h2><div style="overflow-x:auto"><table><tr><th>Team</th><th>Net worth at 40</th>' + (done ? '<th>Net worth at 60</th>' : '') + '<th>Put aside</th><th>Earned by the money</th><th>Enjoyed along the way</th></tr>' +
         S.map((r, i) => [r, i]).sort((a, b) => b[0][done ? 40 : 20].net - a[0][done ? 40 : 20].net).map(([r, i]) => '<tr><td><span class="chip" style="--c:var(' + COLORS[i] + ')"></span> <b>' + esc(state.teams[i].name) + '</b><div class="muted small">' + esc(planText(state.teams[i])) + '</div></td><td class="num"><b>' + money(r[20].net) + '</b></td>' + (done ? '<td class="num"><b>' + money(r[40].net) + '</b></td>' : '') + cols(r[done ? 40 : 20]) + '</tr>').join('') + '</table></div>' +
-        (state.future ? '' : '<div class="bar"><button class="primary" data-ff="1" style="font-size:18px;padding:10px 22px">Fast forward to age 60</button><span class="muted">Same plans, twenty more years.</span></div>'); }
+        '<div class="bar">' + (state.future ? '' : '<button class="primary" data-ff="1" style="font-size:18px;padding:10px 22px">Fast forward to age 60</button><span class="muted">Same plans, twenty more years.</span>') + '<span style="flex:1"></span><a class="go" href="#solo">Next: 10,000 each</a></div>'; }
     $('years').innerHTML = Y ? Array.from({ length: Y }, (_, k) => Y - k).map(y => '<div class="yr"><div><b>Age ' + (20 + y) + '</b><div class="muted small">investments ' + (S[0][y].ret > 0 ? '+' : '') + S[0][y].ret + '%</div></div><div>' + (S.map((r, i) => r[y].notes.length ? '<div><span class="chip" style="--c:var(' + COLORS[i] + ')"></span> <b>' + esc(state.teams[i].name) + ':</b> ' + esc(r[y].notes.join(' ')) + '</div>' : '').join('') || '<span class="muted">A quiet year.</span>') + '</div></div>').join('') : '<span class="muted">Nothing yet.</span>'; }
   function paint() { const cv = $('chart'), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W || !S.length) return;
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
@@ -2755,6 +2843,93 @@ if (typeof document !== 'undefined') (function () {
     if (b.id === 'jEdit') { J.a.sent = false; jSave(); $('jPlan').hidden = false; $('jLive').hidden = true; jRefresh(); return; }
     if (b.dataset.ev == null) return; const i = +b.dataset.ev, ev = J.a.ev.split(''); ev[i] = b.dataset.o; J.a.ev = ev.join(''); jSave(); J.sentMsg = 'Sending...'; liveCard();
     const ok = await send(J.session, J.a.key, teamCode(jTeam())); J.sentMsg = ok ? 'Sent. You can change your answer until the leader shows the answers.' : '<span class="bad">Could not send. Tap your answer again.</span>'; if (J.status === String(i)) liveCard(); });
+
+  // ---------- leader: the 10,000 (everyone alone, 36 places, ten years) ----------
+  const soloUrl = () => base() + '#invest=' + live.session, MAXP = 60, lerp = (a, y) => { const k = Math.min(a.length - 1, Math.floor(y)), f = y - k; return k >= a.length - 1 ? a[a.length - 1] : a[k] + (a[k + 1] - a[k]) * f; };
+  let sMk = null, sDisp = 0, sTimer = null, sRaf = 0, sSeries = [], sPeople = [], sRow = 28;
+  const soloReal = () => Object.keys(live.solo.people).length, soloSave = () => store.set('inv.live', live);
+  const soloList = () => soloReal() ? Object.entries(live.solo.people).map(([key, v]) => ({ key, name: v.name, c: soloFromCode('I:' + v.c + ' x').c })) : EXAMPLE_PEOPLE();
+  const castSolo = () => { if (!live) return; const s = live.solo; send(live.session, '_solo', 'S:' + (!s.seed ? 'open:x' : s.year >= SOLO_YEARS ? 'end:' + s.seed : 'run:x')); };
+  function soloHandle(key, v) { const p = soloFromCode(v.code); if (!p) return; const s = live.solo, known = s.people[key];
+    if (s.seed) { if (!known) toast(p.name + ' is too late: the market has started'); return; }
+    if (!known && soloReal() >= MAXP) { toast(p.name + ' could not join: the room is full'); return; }
+    s.people[key] = { name: p.name, c: v.code.slice(2, 12) }; soloSave(); if (!known) toast(p.name + ' is in'); if (view() === 'solo') soloView(); }
+  const soloPause = () => { clearInterval(sTimer); sTimer = null; if ($('soloPlay')) soloButtons(); };
+  const soloStop = () => { soloPause(); cancelAnimationFrame(sRaf); };
+  function soloButtons() { const s = live && live.solo; if (!s) return; const done = s.year >= SOLO_YEARS, b = $('soloPlay'); b.textContent = sTimer ? 'Pause' : !s.seed ? 'Start the market' : done ? 'Finished' : 'Continue'; b.disabled = !!s.seed && done;
+    $('soloAgain').disabled = !s.seed || !!sTimer; $('soloOpen').disabled = !s.seed || !!sTimer; }
+  function sTween(from, to, dur) { cancelAnimationFrame(sRaf); if (reduce || dur <= 0) { sDisp = to; soloPaint(); return; } const t0 = performance.now();
+    const f = t => { const p = Math.max(0, Math.min(1, (t - t0) / dur)); sDisp = from + (to - from) * (p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); soloPaint(); if (p < 1) sRaf = requestAnimationFrame(f); }; sRaf = requestAnimationFrame(f); }
+  function soloView() { if (!live) return; liveView(); const s = live.solo, url = soloUrl(), n = soloReal(); if ($('soloUrl').textContent !== url) { $('soloUrl').textContent = url; try { $('sqrBox').innerHTML = qrSvg(url); } catch (e) {} }
+    sPeople = soloList(); sMk = s.seed ? market(s.seed) : null; sSeries = sPeople.map(p => sMk ? soloSeries(p.c, sMk) : Array(SOLO_YEARS + 1).fill(SOLO_START)); sDisp = s.year; sRow = sPeople.length > 18 ? 23 : 28;
+    $('soloEx').hidden = n > 0; $('soloCount').innerHTML = '<span class="dot' + (linked ? ' on' : '') + '"></span>' + (n ? '<b>' + n + (n === 1 ? ' person is in.' : ' people are in.') + '</b>' : linked ? 'Listening for choices.' : 'Not connected yet.') + (s.seed ? ' <span class="muted">The market has started: nobody can join or change now.</span>' : '');
+    $('soloNames').innerHTML = n ? sPeople.map(p => '<span class="who">' + esc(p.name) + (s.seed ? '' : ' <button data-rmp="' + esc(p.key) + '" aria-label="Remove ' + esc(p.name) + '">×</button>') + '</span>').join('') : '';
+    const room = OPTS.map((_, i) => sPeople.reduce((a, p) => a + p.c[i], 0));
+    $('soloBars').style.height = (sPeople.length * sRow) + 'px'; $('soloBars').innerHTML = sPeople.map((p, k) => '<div class="sb" id="sb' + k + '" style="top:' + (k * sRow) + 'px;height:' + (sRow - 4) + 'px"><span class="nm">' + esc(p.name) + '</span><div class="tr"><i></i><em></em></div><b class="num"></b></div>').join('');
+    const tile = i => '<div class="tile" id="tl' + i + '"><b title="' + esc(OPTS[i].name + ': ' + OPTS[i].sub) + '">' + esc(OPTS[i].name) + '</b><div><span class="num"></span>' + (room[i] ? '<small>' + room[i] + '×</small>' : '') + '</div></div>';
+    $('soloBoard').innerHTML = SECTORS.map(x => '<div class="sh6">' + x + '</div>').join('') + [0, 1, 2, 3, 4].map(r => SECTORS.map((_, c) => tile(c * 5 + r)).join('')).join('') + '<div class="sh6" style="grid-column:1/-1;margin-top:6px">Other places</div>' + [30, 31, 32, 33, 34, 35].map(tile).join('');
+    soloNews(); soloPaint(); soloEndView(); soloButtons(); }
+  function soloNews() { const s = live.solo, y = s.year, box = $('soloNews'); $('soloYear').textContent = !s.seed ? 'Before the market opens' : y === 0 ? 'The market opens' : 'Year ' + y; $('soloSub').textContent = s.seed && y ? 'of ' + SOLO_YEARS : '';
+    box.innerHTML = !s.seed ? '<span class="muted">Everyone holds 10,000. Press Start the market when the choices are in.</span>' : y === 0 ? '<span class="muted">Ten years, one at a time.</span>' : '<div class="hl">' + esc(sMk.news[y].head) + ' <span class="muted">' + esc(sMk.news[y].detail) + '</span></div>' + (sMk.news[y].gone ? '<div class="bad">' + esc(sMk.news[y].gone) + '</div>' : ''); }
+  function soloPaint() { if (!sPeople.length || !$('sb0')) return; const y = sDisp, vals = sSeries.map(a => lerp(a, y)), max = Math.max(20000, ...vals) * 1.04, order = vals.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+    order.forEach(([v, k], rank) => { const el = $('sb' + k), bar = el.querySelector('i'); el.style.top = (rank * sRow) + 'px'; bar.style.width = (v / max * 100) + '%'; bar.className = v < SOLO_START - 0.5 ? 'low' : ''; el.querySelector('em').style.left = (SOLO_START / max * 100) + '%'; el.querySelector('b').textContent = money(v); });
+    OPTS.forEach((_, i) => { const el = $('tl' + i), m = sMk ? lerp(sMk.val[i], y) : 1, gone = m < 0.0005; el.classList.toggle('gone', gone); el.querySelector('span').textContent = gone ? 'gone' : money(m * 1000);
+      el.style.background = Math.abs(m - 1) < 0.005 ? '' : 'color-mix(in srgb, var(' + (m > 1 ? '--accent' : '--warn') + ') ' + Math.round(m > 1 ? Math.min(38, 8 + (m - 1) * 9) : Math.min(42, 8 + (1 - m) * 40)) + '%, var(--surface))'; }); }
+  function soloStep() { const s = live.solo; if (!s.seed || s.year >= SOLO_YEARS) { soloPause(); return; } s.year++; soloSave(); soloNews(); sTween(s.year - 1, s.year, 1100);
+    if (s.year >= SOLO_YEARS) { soloPause(); castSolo(); setTimeout(() => { if (view() === 'solo') soloEndView(); }, 1250); } }
+  function soloStart(fresh) { const s = live.solo; if (fresh || !s.seed) { s.seed = newId(); s.year = 0; soloSave(); castSolo(); $('soloFut').hidden = true; soloView(); } clearInterval(sTimer); sTimer = setInterval(soloStep, 1750); soloButtons(); setTimeout(soloStep, fresh || s.year === 0 ? 600 : 0); }
+  $('soloPlay').onclick = () => { if (sTimer) soloPause(); else if (live.solo.year < SOLO_YEARS) soloStart(false); };
+  $('soloAgain').onclick = () => { soloStop(); soloStart(true); };
+  $('soloOpen').onclick = () => { soloStop(); live.solo.seed = null; live.solo.year = 0; soloSave(); castSolo(); $('soloFut').hidden = true; soloView(); };
+  $('bigSoloQr').onclick = $('sqrBox').onclick = () => showQr(true, 'solo'); copy('copySolo', 'copySoloMsg', soloUrl);
+  $('soloNames').addEventListener('click', e => { const b = e.target.closest('[data-rmp]'); if (!b || live.solo.seed) return; delete live.solo.people[b.dataset.rmp]; soloSave(); soloView(); });
+  const quizLabels = () => { const o = {}; Object.values(live.quiz).forEach(p => o[p.name.trim().toLowerCase()] = quizResult(p.ans).label); return o; };
+  const places = n => n + (n === 1 ? ' place' : ' places');
+  function soloEndView() { const s = live.solo, box = $('soloEnd'), done = !!s.seed && s.year >= SOLO_YEARS; box.hidden = !done; if (!done) { $('soloFut').hidden = true; return; }
+    const ql = quizLabels(), rows = sPeople.map((p, k) => ({ p, end: sSeries[k][SOLO_YEARS], kinds: soloKinds(p.c), spread: soloSpread(p.c) })).sort((a, b) => b.end - a.end);
+    const groups = [['One or two places', r => r.spread <= 2], ['Three to five places', r => r.spread >= 3 && r.spread <= 5], ['Six or more, or the whole market fund', r => r.spread >= 6]].map(([label, f]) => { const g = rows.filter(f).map(r => r.end); return { label, n: g.length, lo: Math.min(...g), hi: Math.max(...g) }; });
+    const fin = OPTS.map((o, i) => [o.name, sMk.val[i][SOLO_YEARS]]).slice(0, 30).sort((a, b) => b[1] - a[1]), times = m => m < 0.0005 ? 'gone' : '×' + (m >= 10 ? Math.round(m) : m.toFixed(1));
+    box.innerHTML = '<h2>After ten years</h2><div class="stat3">' + groups.map(g => '<div class="stat"><small>' + g.label + ' · ' + g.n + (g.n === 1 ? ' person' : ' people') + '</small><b class="num">' + (g.n ? (g.lo === g.hi ? money(g.lo) : money(g.lo) + ' to ' + money(g.hi)) : 'nobody') + '</b></div>').join('') + '</div>' +
+      '<p style="margin:0 0 10px"><b>The three best companies:</b> ' + fin.slice(0, 3).map(x => esc(x[0]) + ' ' + times(x[1])).join(', ') + '. <b>The three worst:</b> ' + fin.slice(-3).map(x => esc(x[0]) + ' ' + times(x[1])).join(', ') + '. <span class="muted">The whole market fund: ' + times(sMk.val[MKT][SOLO_YEARS]) + '. Nobody could know which was which.</span></p>' +
+      '<div style="overflow-x:auto"><table><tr><th>Who</th><th style="text-align:left">Where the 10,000 went</th><th>Different places</th><th>After ten years</th></tr>' + rows.map(r => '<tr><td><b>' + esc(r.p.name) + '</b>' + (ql[r.p.name.trim().toLowerCase()] ? ' <span class="pill ' + riskClass(ql[r.p.name.trim().toLowerCase()]) + '" style="margin:0 0 0 4px">' + ql[r.p.name.trim().toLowerCase()] + '</span>' : '') + '</td><td style="text-align:left" class="small">' + esc(soloHolds(r.p.c)) + '</td><td class="num">' + (r.p.c[MKT] === 10 ? 'the whole market' : r.kinds + (r.p.c[MKT] ? ', with the fund' : '')) + '</td><td class="num"><b' + (r.end < SOLO_START - 0.5 ? ' class="bad"' : '') + '>' + money(r.end) + '</b></td></tr>').join('') + '</table></div>' +
+      '<div class="bar"><button class="primary" data-fut="1" style="font-size:18px;padding:10px 22px">Show 200 other futures</button><span class="muted">The same choices in 200 different markets: was it skill or luck?</span></div>'; }
+  $('soloEnd').addEventListener('click', e => { if (!e.target.closest('[data-fut]')) return; const box = $('soloFut'), one = OPTS.map((_, i) => i === 0 ? 10 : 0), fund = OPTS.map((_, i) => i === MKT ? 10 : 0);
+    const rows = sPeople.map((p, k) => ({ name: p.name, sub: places(soloKinds(p.c)), f: soloFutures(p.c), now: sSeries[k][SOLO_YEARS], spread: soloSpread(p.c) })).sort((a, b) => b.spread - a.spread || b.f.p10 - a.f.p10)
+      .concat([{ name: 'All in the whole market fund', sub: 'for comparison', f: soloFutures(fund), ref: true }, { name: 'All in one company', sub: 'for comparison', f: soloFutures(one), ref: true }]);
+    const X = Math.max(...rows.map(r => r.f.p90)) * 1.06, pos = v => Math.min(100, v / X * 100);
+    box.hidden = false; box.innerHTML = '<h2>The same choices in 200 other futures</h2><p class="muted" style="margin:4px 0 10px">The bar is where each choice ended in 8 futures out of 10. The dark line is the middle. The round dot is the future you just watched. The thin line marks the 10,000 everyone started with.</p>' +
+      rows.map(r => '<div class="fr' + (r.ref ? ' ref' : '') + '"><span class="nm">' + esc(r.name) + '<small>' + r.sub + '</small></span><div class="tr"><em style="left:' + pos(SOLO_START) + '%"></em><i style="left:' + pos(r.f.p10) + '%;width:' + Math.max(0.6, pos(r.f.p90) - pos(r.f.p10)) + '%"></i><u style="left:' + pos(r.f.p50) + '%"></u>' + (r.now != null ? '<s style="left:' + pos(r.now) + '%"' + (r.now > X ? ' class="off" title="Off the chart: ' + money(r.now) + '"' : '') + '></s>' : '') + '</div><span class="num small">' + money(r.f.p10) + ' to ' + money(r.f.p90) + (r.f.below >= 0.005 ? '<br><span class="bad">below 10,000 in ' + Math.round(r.f.below * 100) + ' of 100</span>' : '<br><span class="muted">never below 10,000</span>') + '</span></div>').join('') +
+      '<p class="muted small" style="margin:10px 0 0">All companies and all numbers are invented for the game. Real markets can do worse than any of these futures.</p>'; box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+
+  // ---------- phone: my 10,000 ----------
+  let I = null; const GROUPS = SECTORS.concat('Other places'), GCOL = ['s-a', 's-b', 's-c', 's-d', 's-e', 's-a', 's-c'], GSUB = ['computers and the internet', 'power and fuel', 'medicine and care', 'what we eat and drink', 'banks and payments', 'travel, games and sport', 'not single companies'];
+  const iSave = () => store.set('inv.solo.' + I.session, I.d), iLeft = () => 10 - I.d.c.reduce((a, b) => a + b, 0), iMsg = h => $('iMsg').innerHTML = h;
+  function investView(session) { if (!I || I.session !== session) { const d = store.get('inv.solo.' + session), q = store.get('inv.quizme.' + session);
+      I = { session, d: d && d.key && Array.isArray(d.c) && d.c.length === OPTS.length ? d : { name: q && q.name || '', c: OPTS.map(() => 0), key: 'i' + newId(), sent: false }, status: 'open', seed: '' };
+      $('iForm').innerHTML = GROUPS.map((g, n) => '<div class="sec ' + GCOL[n] + '"><div class="sh"><div><h2>' + g + '</h2><p>' + GSUB[n] + '</p></div></div><div class="in igrid">' + OPTS.map((o, i) => o.group !== g ? '' : '<div class="it" id="it' + i + '"><button class="add" data-i="' + i + '"><b>' + esc(o.name) + '</b><small>' + esc(o.sub) + '</small><span class="amt num"></span></button><button class="less" data-less="' + i + '" aria-label="Take 1,000 out of ' + esc(o.name) + '">&minus;</button></div>').join('') + '</div></div>').join(''); }
+    $('iName').value = I.d.name; if (I.d.sent) iGoLive(); else { $('iPick').hidden = false; $('iLive').hidden = true; iRefresh(); } }
+  function iRefresh() { const left = iLeft(); I.d.c.forEach((n, i) => { const t = $('it' + i); t.classList.toggle('on', n > 0); t.querySelector('.amt').textContent = n ? money(n * 1000) : ''; });
+    document.querySelectorAll('#iPips i').forEach((el, n) => el.classList.toggle('on', n < 10 - left)); $('iLeft').textContent = left ? money(left * 1000) + ' left to place' : 'All 10,000 placed'; iSave(); }
+  $('iName').addEventListener('input', e => { if (I) { I.d.name = e.target.value; iSave(); } });
+  $('iForm').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !I) return;
+    if (b.dataset.less != null) { const i = +b.dataset.less; if (I.d.c[i] > 0) I.d.c[i]--; } else { if (iLeft() <= 0) { iMsg('<span class="bad">All 10,000 is placed. Take 1,000 out of something first.</span>'); return; } I.d.c[+b.dataset.i]++; } iMsg(''); iRefresh(); });
+  const soloState = async session => { try { const r = await fetch(gameUrl(session) + '/_solo.json'); if (!r.ok) return null; const v = await r.json(), m = v && typeof v.code === 'string' ? /^S:(open|run|end):([a-z0-9]{1,20})$/.exec(v.code) : null; return m ? { st: m[1], seed: m[2] } : { st: 'open', seed: '' }; } catch (e) { return null; } };
+  $('iSend').onclick = async () => { const d = I.d; d.name = $('iName').value.trim().slice(0, 24); if (!d.name) { iMsg('<span class="bad">Type your name first.</span>'); $('iName').scrollIntoView({ block: 'center' }); $('iName').focus(); return; }
+    if (iLeft() > 0) { iMsg('<span class="bad">You still have ' + money(iLeft() * 1000) + ' to place.</span>'); return; }
+    const btn = $('iSend'); btn.disabled = true; btn.textContent = 'Sending...'; const now = await soloState(I.session);
+    if (now && now.st !== 'open') { btn.disabled = false; btn.textContent = 'Send my choices'; iMsg('<span class="bad">The market has already started. Watch the big screen.</span>'); return; }
+    const ok = await send(I.session, d.key, soloCode(d.name, d.c)); btn.disabled = false; btn.textContent = 'Send my choices';
+    if (ok) { d.sent = true; iSave(); iMsg(''); iGoLive(); } else iMsg('<span class="bad">Could not send. Check the internet and press Send again.</span>'); };
+  function iGoLive() { $('iPick').hidden = true; $('iLive').hidden = false; scrollTo({ top: 0 }); iCard(); iPoll();
+    if (!I.listening) { I.listening = true; try { const s = new EventSource(gameUrl(I.session) + '/_solo.json'); s.addEventListener('put', iPoll); s.addEventListener('patch', iPoll); } catch (e) {} setInterval(iPoll, 3500); document.addEventListener('visibilitychange', () => { if (!document.hidden) iPoll(); }); } }
+  async function iPoll() { if (!I || !I.d.sent) return; const now = await soloState(I.session); if (now && (now.st !== I.status || now.seed !== I.seed)) { I.status = now.st; I.seed = now.seed; iCard(); } }
+  function iCard() { const d = I.d, box = $('iLive'), name = esc(d.name), held = d.c.map((n, i) => [i, n]).filter(x => x[1] > 0);
+    if (I.status === 'end') { const mk = market(I.seed), end = soloSeries(d.c, mk)[SOLO_YEARS], diff = end - SOLO_START;
+      box.innerHTML = '<div class="hero"><small>' + name + ', your 10,000 became</small><h2 class="num" style="font-size:40px">' + money(end) + '</h2><p>' + (Math.abs(diff) < 0.5 ? 'Exactly what you started with' : (diff > 0 ? 'Up ' : 'Down ') + money(Math.abs(diff))) + ' after ten years, in ' + places(held.length) + '.</p></div>' +
+        '<div class="card" style="margin-top:12px"><table><tr><th>Where</th><th>Put in</th><th>Now</th></tr>' + held.map(([i, n]) => { const v = n * 1000 * mk.val[i][SOLO_YEARS]; return '<tr><td><b>' + esc(OPTS[i].name) + '</b></td><td class="num">' + money(n * 1000) + '</td><td class="num"><b' + (v < n * 1000 - 0.5 ? ' class="bad"' : '') + '>' + (v < 0.5 ? 'gone' : money(v)) + '</b></td></tr>'; }).join('') + '</table></div><p class="muted small">Look at the big screen to see everyone else. All companies and numbers are invented for the game.</p>'; return; }
+    box.innerHTML = '<div class="hero"><div class="ok">&#10003;</div><h2>' + (I.status === 'run' ? 'The market is open' : name + ', you are in') + '</h2><p>' + (I.status === 'run' ? 'Watch the big screen. Your result will appear here at the end.' : 'Keep this page open and watch the big screen.') + '</p></div>' +
+      (I.status === 'open' ? '<div class="bar"><button id="iEdit">Change my choices</button></div>' : '') + '<p class="muted small">' + held.map(([i, n]) => esc(OPTS[i].name) + ' ' + money(n * 1000)).join(' · ') + '</p>'; }
+  $('iLive').addEventListener('click', e => { if (!e.target.closest('#iEdit') || !I) return; I.d.sent = false; iSave(); $('iPick').hidden = false; $('iLive').hidden = true; iRefresh(); });
 
   const valid = d => d && Array.isArray(d.teams) && d.teams.length >= 1 && d.teams.length <= MAXT && d.teams.every(t => t && typeof t.ev === 'string' && t.save) && typeof d.year === 'number';
   const saved = store.get('inv.state'); if (valid(saved)) state = saved; route();
