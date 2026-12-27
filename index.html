@@ -36,8 +36,8 @@ nav a[aria-current="page"]{background:var(--accent);color:var(--on-accent);borde
 <body>
 <div class="wrap">
 <header>
-  <div><h1>Twenty years in twenty minutes</h1><div class="muted">Teams join from their phones. Then press Play and watch each team live its twenty years, one year at a time.</div></div>
-  <nav aria-label="Steps"><a href="#teams" data-v="teams">1. Teams</a><a href="#run" data-v="run">2. Play</a></nav>
+  <div><h1>Twenty years in twenty minutes</h1><div class="muted">A quiz for each person, a plan for each team, then twenty years on the big screen.</div></div>
+  <nav aria-label="Steps"><a href="#quiz" data-v="quiz">1. Quiz</a><a href="#teams" data-v="teams">2. Teams</a><a href="#run" data-v="run">3. Play</a></nav>
 </header>
 
 <style>
@@ -205,6 +205,62 @@ body.joining{background:var(--bg)}
 #jDone h2{font-size:30px}#jDone p{font-size:18px;margin:0;max-width:340px}#jDone code{background:rgba(0,0,0,.18);border-radius:10px;padding:8px 12px;font-size:14px;word-break:break-all}
 #jDone button{background:transparent;color:var(--on-accent);border:2px solid var(--on-accent);font-size:16px;padding:10px 20px;border-radius:12px}
 </style>
+<style>
+.qgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:12px}
+.person{position:relative}.person h3{font-size:18px;padding-right:28px}.person .x{position:absolute;top:10px;right:10px;padding:0 8px;border-radius:8px;color:var(--muted)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;border:1px solid var(--line);margin:6px 6px 2px 0}.pill.risk{background:var(--warn);border-color:var(--warn);color:#fff}.pill.careful{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.person .meter,.gavg .meter{--c:var(--accent)}.person .meter div i,.gavg .meter div i,#qzBars .meter div i{transition:width .8s}
+.rrow{display:grid;grid-template-columns:150px 1fr 96px;gap:10px;align-items:center;font-size:14px;margin-top:6px}.rrow div{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.rrow div i{display:block;height:100%;border-radius:7px;background:var(--muted)}
+.rrow.risk div i{background:var(--warn)}.rrow.careful div i{background:var(--accent)}.rrow span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.two{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);margin-top:12px}@media (max-width:820px){.two{grid-template-columns:1fr}}
+#quizme h1{font-size:28px;margin-top:10px}.qzcard{border-radius:18px;overflow:hidden;margin-top:14px;background:color-mix(in srgb,var(--sec) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--sec) 35%,var(--surface))}
+#quizme .qzcard header{display:block;background:var(--sec);color:#fff;padding:16px}#quizme .qzcard header small{opacity:.9;font-weight:600}#quizme .qzcard header h2{font-size:21px;margin:4px 0 0;color:#fff}
+.qzcard .opts{padding:6px 14px 16px}.qzbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:14px}.qzbar i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .3s}
+.qzres{background:var(--ink);color:var(--bg);border-radius:18px;padding:20px;margin-top:12px;animation:pop .4s both}.qzres h2{font-size:30px}.qzres p{margin:8px 0 0}
+#qzBars .meter{font-size:15px;grid-template-columns:132px 1fr 34px;margin-top:12px}#qzBars .meter div{height:14px;border-radius:7px}#qzBars .meter div i{border-radius:7px;background:var(--accent)}
+.riskline{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--accent),var(--line),var(--warn));margin:26px 0 6px}.riskline b{position:absolute;top:-7px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--ink);border:4px solid var(--surface);transition:left .9s}
+.riskends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+</style>
+<section id="quiz" class="view">
+ <div class="card">
+  <div class="liveGrid">
+   <button id="qqrBox" class="qrBox" aria-label="Show the quiz code full screen"></button>
+   <div>
+    <h2>Start with the quiz: one phone per person</h2>
+    <p class="muted" style="margin:6px 0">Everyone scans the code and answers ten quick questions. Each person sees their own result on their phone, and it appears here. It is a conversation starter, not a scientific test.</p>
+    <div class="joinUrl" id="quizUrl"></div>
+    <div class="bar"><button id="copyQuiz">Copy the link</button><button id="bigQuizQr">Show the code full screen</button><span id="copyQuizMsg" class="muted" role="status"></span></div>
+    <div id="quizCount" role="status"></div>
+   </div>
+  </div>
+ </div>
+ <div id="quizEmpty" class="card" style="margin-top:12px"><span class="muted">Nobody has answered yet. Results appear here as people finish.</span></div>
+ <div id="quizGroup" class="two" hidden>
+  <div class="card gavg"><h3>The group</h3><p class="muted small" style="margin:4px 0 0">Average score in each category, and how many people of each style.</p><div id="quizAvg"></div><div id="quizStyles" style="margin-top:10px"></div></div>
+  <div class="card"><h3>From careful to risk taker</h3><p class="muted small" style="margin:4px 0 0">How much chance each person is ready to take.</p><div id="quizRisk"></div></div>
+ </div>
+ <div class="bar" id="quizBar" hidden><h3>Everyone</h3><label class="small muted" for="quizSort">Order</label><select id="quizSort" style="border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--surface)"><option value="at">As they answered</option><option value="name">Name</option><option value="risk">Risk</option><option value="money">Money</option><option value="people">Family and friends</option><option value="enjoy">Enjoyment</option><option value="growth">Growth</option><option value="security">Security</option></select><span style="flex:1"></span><a class="go" href="#teams">Next: the teams</a></div>
+ <div id="quizPeople" class="qgrid"></div>
+</section>
+<section id="quizme" class="view">
+ <div id="qzIntro">
+  <h1>What is your money style?</h1>
+  <p class="muted" style="margin:6px 0 0">Ten quick questions. No right or wrong answers: pick what you would really do.</p>
+  <div class="namecard"><label class="jlabel" for="qzName">Your first name or nickname</label><input id="qzName" type="text" maxlength="24" autocomplete="off" placeholder="Your name" style="width:100%;font-size:18px;font-weight:700;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--ink)"></div>
+  <button id="qzStart" class="primary" style="width:100%;font-size:18px;padding:13px;margin-top:14px;border-radius:12px">Start</button>
+  <p id="qzIntroMsg" class="bad" role="status"></p>
+ </div>
+ <div id="qzAsk" hidden><div class="qzbar"><i id="qzProg"></i></div><div id="qzCard"></div><button id="qzPrev" style="margin-top:12px">Back</button></div>
+ <div id="qzResult" hidden>
+  <div class="qzres"><small id="qzWho"></small><h2 id="qzStyle"></h2><p id="qzText"></p></div>
+  <div class="card" style="margin-top:12px"><h3>How we think your game will go</h3><div id="qzBars"></div></div>
+  <div class="card" style="margin-top:12px"><h3 id="qzRiskTitle"></h3><div class="riskline"><b id="qzRiskDot" style="left:0%"></b></div><div class="riskends"><span>Careful</span><span>Risk taker</span></div><p id="qzRiskText" style="margin:10px 0 0"></p></div>
+  <p id="qzSent" class="muted" role="status" style="margin:12px 0 0"></p>
+  <p class="muted small">This is a quick quiz to start a conversation, not a scientific test.</p>
+  <div class="bar"><button id="qzAgain">Answer again</button><a class="go" id="qzJoin" href="#">Next: my team's plan</a></div>
+  <p class="muted small">Only one phone per team fills in the team's plan.</p>
+ </div>
+</section>
 <section id="join" class="view">
  <h1>Your team's plan</h1>
  <p class="muted" style="margin:4px 0 0">Twenty years in twenty minutes</p>
@@ -214,7 +270,7 @@ body.joining{background:var(--bg)}
  <div class="jbar"><div><div class="jmeter"><div class="jtrack"><i id="jBillFill"></i></div><span id="jBills" class="num"></span></div><div id="jStatus" class="num"></div><div id="jMsg" role="status"></div><button id="jSend" class="primary">Send to the big screen</button></div></div>
  <div id="jDone" hidden><div class="ok">&#10003;</div><h2>Sent!</h2><p id="jDoneText"></p><code id="jDoneCode"></code><button id="jBack">Change our answers</button></div>
 </section>
-<div id="overlay" hidden><button id="closeQr">Close</button><h2>Scan to join with your team</h2><div id="bigQrBox"></div><div class="joinUrl" id="bigUrl" style="background:#f1f5f3"></div></div>
+<div id="overlay" hidden><button id="closeQr">Close</button><h2 id="overlayTitle">Scan to join with your team</h2><div id="bigQrBox"></div><div class="joinUrl" id="bigUrl" style="background:#f1f5f3"></div></div>
 <div id="toast" role="status" hidden></div>
 </div>
 
@@ -2720,7 +2776,39 @@ function answersFromCode(code) {
   LIFE_KEYS.forEach((k, i) => row[k] = L(1, i)); Object.keys(SHARES).forEach((k, i) => row[k] = m[2][i]); RULE_KEYS.forEach((k, i) => row[k] = L(3, i)); DLIST.forEach((d, i) => row[d.key] = L(4, i));
   return row;
 }
-if (typeof module !== 'undefined') module.exports = { answersFromTeam, teamCode, answersFromCode, COST, simulate, parseRows, teamFromAnswers, fitShares, EXAMPLES, DECISIONS, DLIST, monthlyBills, QUESTIONS, CHOICES, SHARES, FIELDS, STORY };
+// ---------- the warm-up quiz: one person, ten questions, scores in the game's five categories plus a risk rating ----------
+// A conversation starter written for this workshop, not a validated psychological test.
+const QDIMS = { money: 'Money', people: 'Family and friends', enjoy: 'Enjoyment', growth: 'Growth', security: 'Security' };
+const QUIZ = [
+  { q: 'Someone gives you 100 as a gift. What do you do?', o: [['Spend it on something I have wanted for a while', { enjoy: 2 }], ['Save most of it', { money: 2, security: 1 }], ['Treat my friends or my family', { people: 2, enjoy: 1 }], ['Use it to learn or to start something', { growth: 2, risk: 1 }]] },
+  { q: 'A friend has a deal: put in 50 now and maybe get 150 back in a month, or maybe lose it all.', o: [['I am in', { risk: 3 }], ['I would try with a small part', { risk: 1, money: 1 }], ['No thanks', { security: 2 }]] },
+  { q: 'You have a big exam in two weeks. Your friends invite you out tonight.', o: [['I go. I will study later', { enjoy: 2, people: 1, risk: 1 }], ['I go for an hour, then I study', { people: 1, growth: 1 }], ['I stay home and study', { growth: 2, security: 1 }]] },
+  { q: 'You see shoes you love. They cost everything you have saved.', o: [['I buy them now', { enjoy: 2, risk: 1 }], ['I wait and save more first', { money: 2, security: 1 }], ['I look for a cheaper pair', { money: 1, enjoy: 1 }]] },
+  { q: 'Which one sounds most like you?', o: [['I like trying new things, even if I might fail', { risk: 2, growth: 1 }], ['I like to plan and to know what will happen', { security: 2, money: 1 }], ['I am happiest doing things with my people', { people: 2 }], ['I enjoy the moment', { enjoy: 2 }]] },
+  { q: 'A friend needs to borrow money. You have just enough for something you wanted.', o: [['I lend all of it', { people: 2, risk: 1 }], ['I lend half', { people: 1, security: 1 }], ['Not this time', { money: 1, security: 1 }]] },
+  { q: 'It is summer. You can pick one.', o: [['A job that pays', { money: 2 }], ['A course or a training', { growth: 2 }], ['Travel and fun with friends', { enjoy: 2, people: 1 }], ['Starting my own small project', { risk: 2, growth: 1 }]] },
+  { q: 'You have 1,000. Where does it go?', o: [['At home, where I can see it', { security: 2 }], ['In a bank account', { security: 1, money: 1 }], ['I invest it, even if it can go down', { money: 2, risk: 2 }], ['I use it to start something of my own', { growth: 1, risk: 3 }]] },
+  { q: 'How do you feel when you do not know how something will turn out?', o: [['Excited', { risk: 3 }], ['Nervous, but I try anyway', { risk: 1, growth: 1 }], ['I avoid it if I can', { security: 2 }]] },
+  { q: 'In ten years, what matters most to you?', o: [['Having a lot of money', { money: 3 }], ['Being close to my family and friends', { people: 3 }], ['Enjoying my life', { enjoy: 3 }], ['Being very good at something', { growth: 3 }], ['Feeling safe and stable', { security: 3 }]] },
+];
+const QSTYLE = {   // highest category: [name, what we expect in the game]
+  money: ['The Builder', 'You are likely to finish the game with a high net worth. Watch what it costs you in enjoyment and in time with people.'],
+  people: ['The Connector', 'You are likely to score high on family and friends. Watch that your savings keep up.'],
+  enjoy: ['The Free Spirit', 'You are likely to enjoy the twenty years. Watch your bills and your debt.'],
+  growth: ['The Learner', 'You are likely to grow your salary through skills. Watch that you also leave room to live.'],
+  security: ['The Guardian', 'You are likely to be ready when surprises come. Watch that being careful does not stop your money from growing.'],
+};
+const QRISK = { 'Risk taker': 'You take chances: big wins and big losses are both possible.', Balanced: 'You weigh a chance before you take it.', Careful: 'You avoid chances: fewer disasters, but slower growth.' };
+const QMAX = Object.fromEntries([...Object.keys(QDIMS), 'risk'].map(k => [k, QUIZ.reduce((n, x) => n + Math.max(...x.o.map(o => o[1][k] || 0)), 0)]));
+const quizValid = ans => typeof ans === 'string' && ans.length === QUIZ.length && QUIZ.every((x, i) => 'ABCDE'.indexOf(ans[i]) >= 0 && 'ABCDE'.indexOf(ans[i]) < x.o.length);
+function quizResult(ans) {
+  const pts = Object.fromEntries(Object.keys(QMAX).map(k => [k, 0]));
+  QUIZ.forEach((x, i) => { const o = x.o['ABCDE'.indexOf(ans[i])]; if (o) for (const k in o[1]) pts[k] += o[1][k]; });
+  const keys = Object.keys(QDIMS), scores = Object.fromEntries(keys.map(k => [k, Math.round(10 + 90 * pts[k] / QMAX[k])])), risk = Math.round(100 * pts.risk / QMAX.risk);
+  const top = keys.reduce((a, k) => scores[k] > scores[a] ? k : a), low = keys.reduce((a, k) => scores[k] < scores[a] ? k : a), riskLabel = risk >= 50 ? 'Risk taker' : risk >= 22 ? 'Balanced' : 'Careful';
+  return { scores, risk, riskLabel, top, low, style: QSTYLE[top][0], text: QSTYLE[top][1], riskText: QRISK[riskLabel] };
+}
+if (typeof module !== 'undefined') module.exports = { QUIZ, QDIMS, QMAX, quizValid, quizResult, answersFromTeam, teamCode, answersFromCode, COST, simulate, parseRows, teamFromAnswers, fitShares, EXAMPLES, DECISIONS, DLIST, monthlyBills, QUESTIONS, CHOICES, SHARES, FIELDS, STORY };
 
 </script>
 <script>
@@ -2741,12 +2829,12 @@ if (typeof document !== 'undefined') (function () {
   const blank = n => ({ ...EXAMPLES()[2], name: 'Team ' + n, live: {} });
 
   // views
-  function route() { const h = location.hash.slice(1), jm = /^join=([a-z0-9]{6,20})$/.exec(h), v = jm ? 'join' : h === 'run' ? 'run' : 'teams';
-    document.body.classList.toggle('joining', !!jm);
+  function route() { const h = location.hash.slice(1), jm = /^join=([a-z0-9]{6,20})$/.exec(h), qm = /^quiz=([a-z0-9]{6,20})$/.exec(h), v = jm ? 'join' : qm ? 'quizme' : h === 'run' ? 'run' : h === 'teams' ? 'teams' : 'quiz';
+    document.body.classList.toggle('joining', !!(jm || qm));
     document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === v));
     document.querySelectorAll('nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    if (jm) { stop(); joinView(jm[1]); return; }
-    listen(); if (v === 'run') draw('intro'); else { stop(); teamsView(); } }
+    if (jm) { stop(); joinView(jm[1]); return; } if (qm) { stop(); quizMe(qm[1]); return; }
+    listen(); if (v === 'run') draw('intro'); else { stop(); if (v === 'teams') teamsView(); else quizView(); } }
   addEventListener('hashchange', route);
 
   // ---------- teams ----------
@@ -2823,7 +2911,9 @@ if (typeof document !== 'undefined') (function () {
   function play() { if (state.cur === 'all' || state.prog[state.cur] >= 20) return; $('playBtn').textContent = 'Pause'; step(); if (state.prog[state.cur] < 20 && !pending()) { clearInterval(timer); timer = setInterval(step, +$('speed').value || 2000); } else stop(); }
   $('playBtn').onclick = () => timer ? stop() : play();
   $('stepBtn').onclick = () => { stop(); step(); };
-  $('resetBtn').onclick = () => { stop(); state.prog[state.cur] = 0; save(); draw(); };
+  $('resetBtn').onclick = () => { stop(); const i = state.cur, t = team().next;   // answers sent again after the game started are used from here
+    if (t) { const old = team().name; state.teams[i] = t; Object.keys(live.names).forEach(k => { if (live.names[k] === old) live.names[k] = t.name; }); live.arrivals.forEach(x => { if (x.name === old) x.name = t.name; }); store.set('ty20.live', live); }
+    state.prog[i] = 0; save(); draw(); };
   $('speed').onchange = () => { if (timer) { clearInterval(timer); timer = setInterval(step, +$('speed').value); } };
   $('teamTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stop(); state.cur = b.dataset.cur === 'all' ? 'all' : +b.dataset.cur; hoverYear = null; save(); draw('intro'); });
   $('decide').addEventListener('click', e => { const b = e.target.closest('button[data-o]'); if (!b) return; team().live[b.dataset.key] = b.dataset.o; save(); play(); });
@@ -2835,7 +2925,7 @@ if (typeof document !== 'undefined') (function () {
   const ease = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
   const tone = n => /borrowed|Debt:|Lost the job|fell|short|breaks down|bank stops|less than|Did not help/.test(n) ? ' bad' : /passed|bonus|paid off|rose|is full|finished|Bought a home|Bought a share|keeps paying|insurance pays/.test(n) ? ' good' : '';
   function tween(set, from, to, dur) { cancelAnimationFrame(raf); if (reduce || dur <= 0 || from === to) { set(to); paint(); return; }
-    const t0 = performance.now(), tick = now => { const p = Math.min(1, (now - t0) / dur); set(from + (to - from) * ease(p)); paint(); if (p < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }
+    const t0 = performance.now(), tick = now => { const p = Math.max(0, Math.min(1, (now - t0) / dur)); set(from + (to - from) * ease(p)); paint(); if (p < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }
   function countUp(el, to, dur, delay) { if (reduce) { el.textContent = money(to); return; } el.textContent = '0';
     const t0 = performance.now() + delay, tick = now => { const p = Math.max(0, Math.min(1, (now - t0) / dur)); el.textContent = money(to * (1 - Math.pow(1 - p, 3))); if (p < 1 && el.isConnected) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
   function draw(mode) {   // mode 'step': animate the new year; 'intro': draw the line in from age 20; otherwise show at once
@@ -2926,20 +3016,26 @@ if (typeof document !== 'undefined') (function () {
   const clock = t => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   const qrSvg = text => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); };
   function liveView() { if (!live) return; const url = joinUrl();
-    if ($('joinUrl').textContent !== url) { $('joinUrl').textContent = url; $('bigUrl').textContent = url; try { $('qrBox').innerHTML = qrSvg(url); $('bigQrBox').innerHTML = qrSvg(url); } catch (e) {} }
+    if ($('joinUrl').textContent !== url) { $('joinUrl').textContent = url; try { $('qrBox').innerHTML = qrSvg(url); } catch (e) {} }
     $('liveStatus').innerHTML = '<span class="dot' + (linked ? ' on' : '') + '"></span>' + (linked ? 'Listening for teams.' : 'Not connected yet. Teams can still read you their backup code.');
     $('arrivals').innerHTML = live.arrivals.length ? '<b>' + live.arrivals.length + ' team' + (live.arrivals.length === 1 ? '' : 's') + ' in:</b> ' + live.arrivals.map(a => esc(a.name) + ' <span class="muted">' + clock(a.time) + '</span>').join(' · ') : '<span class="muted">No team has sent its answers yet.</span>'; }
   function toast(text) { const t = $('toast'); t.textContent = text; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 6000); }
   function arrived(name, time) { live.arrivals = live.arrivals.filter(a => a.name.toLowerCase() !== name.toLowerCase()); live.arrivals.push({ name, time }); store.set('ty20.live', live); liveView(); toast(name + ' just sent their answers'); }
   // one entry per phone: { code: "<answers as a short code> <team name>", at: <server time> }
-  function handle(key, v) { if (!v || typeof v.code !== 'string' || v.code.length > 80) return; const stamp = key + ':' + v.at; if (live.seen.includes(stamp)) return; live.seen.push(stamp);
-    const a = answersFromCode(v.code); if (!a) { store.set('ty20.live', live); return; } const t = teamFromAnswers(a).team; t.name = t.name.slice(0, 24);
-    const old = live.names[key]; live.names[key] = t.name;
-    if (old && old.toLowerCase() !== t.name.toLowerCase()) { const k = state.teams.findIndex(x => x.name.toLowerCase() === old.toLowerCase()); if (k >= 0 && !state.example) state.teams[k].name = t.name; live.arrivals = live.arrivals.filter(x => x.name.toLowerCase() !== old.toLowerCase()); }   // the same phone sent again under a new team name
-    addTeams([t]); arrived(t.name, typeof v.at === 'number' ? v.at : Date.now()); }
+  function handle(key, v) { if (!v || typeof v.code !== 'string' || v.code.length > 80) return; const stamp = key + ':' + v.at; if (live.seen.includes(stamp)) return; live.seen.push(stamp); store.set('ty20.live', live);
+    if (v.code.startsWith('Q:')) { const m = /^Q:([A-E]+) (.*)$/.exec(v.code); if (!m || !quizValid(m[1])) return; const name = m[2].trim().slice(0, 24) || 'Someone'; live.quiz[key] = { name, ans: m[1], at: typeof v.at === 'number' ? v.at : Date.now() }; store.set('ty20.live', live); if (document.getElementById('quiz').classList.contains('on')) quizView(); toast(name + ' finished the quiz'); return; }
+    const a = answersFromCode(v.code); if (!a) return; const t = teamFromAnswers(a).team, same = (x, y) => x.trim().toLowerCase() === y.trim().toLowerCase(), when = typeof v.at === 'number' ? v.at : Date.now();
+    t.name = t.name.slice(0, 24); const old = live.names[key], k = old && !state.example ? state.teams.findIndex(x => same(x.name, old)) : -1;
+    const unique = skip => { const base = t.name; let n = 2; while (state.teams.some((x, i) => i !== skip && same(x.name, t.name))) t.name = base + ' ' + n++; };   // two phones may pick the same team name
+    if (k < 0) {   // a phone we have not seen, or one whose team was removed
+      if (!state.example) { unique(-1); if (state.teams.length >= MAXT) { toast(t.name + ' could not join: six teams is the most'); return; } }
+      addTeams([t]); live.names[key] = t.name; arrived(t.name, when); return; }
+    unique(k);
+    if (state.prog[k] > 0) { state.teams[k].next = t; save(); toast(old + ' sent new answers. Press Start again on their game to use them.'); return; }   // never reset a game that is running or finished
+    live.arrivals = live.arrivals.filter(x => !same(x.name, old)); state.teams[k] = t; state.prog[k] = 0; live.names[key] = t.name; save(); teamsView(); if (location.hash === '#run') draw(); arrived(t.name, when); }
   const handleAll = o => { if (o && typeof o === 'object') Object.keys(o).forEach(k => handle(k, o[k])); };
   async function poll() { try { const r = await fetch(gameUrl(live.session) + '.json'); if (r.ok) { handleAll(await r.json()); if (!linked) { linked = true; liveView(); } } } catch (e) {} }
-  function listen(restart) { if (!live) { live = store.get('ty20.live'); if (!live || !live.session || !live.names) live = { session: newId(), seen: [], arrivals: [], names: {} }; store.set('ty20.live', live); }
+  function listen(restart) { if (!live) { live = store.get('ty20.live'); if (!live || !live.session || !live.names) live = { session: newId(), seen: [], arrivals: [], names: {}, quiz: {} }; live.quiz = live.quiz || {}; store.set('ty20.live', live); }
     if (es && !restart) return; if (es) es.close(); linked = false;
     try { es = new EventSource(gameUrl(live.session) + '.json');
       es.onopen = () => { linked = true; liveView(); };
@@ -2948,9 +3044,10 @@ if (typeof document !== 'undefined') (function () {
       es.onerror = () => { linked = false; liveView(); }; } catch (e) { es = null; }
     poll(); clearInterval(listen.t); listen.t = setInterval(poll, 15000); }
   $('copyJoin').onclick = async () => { try { await navigator.clipboard.writeText(joinUrl()); $('copyJoinMsg').textContent = 'Copied.'; } catch (e) { $('copyJoinMsg').textContent = 'Select the link and copy it by hand.'; } };
-  const showQr = on => { $('overlay').hidden = !on; }; $('bigQr').onclick = $('qrBox').onclick = () => showQr(true); $('closeQr').onclick = () => showQr(false);
+  const showQr = (on, quiz) => { if (on) { const url = quiz ? quizUrl() : joinUrl(); $('overlayTitle').textContent = quiz ? 'Scan for the quiz: one phone per person' : 'Scan to join with your team'; $('bigUrl').textContent = url; try { $('bigQrBox').innerHTML = qrSvg(url); } catch (e) {} } $('overlay').hidden = !on; };
+  $('bigQr').onclick = $('qrBox').onclick = () => showQr(true); $('closeQr').onclick = () => showQr(false); addEventListener('keydown', e => { if (e.key === 'Escape') showQr(false); });
   $('newSession').onclick = e => { const b = e.currentTarget; if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Press again: clears the teams and makes a new code'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'New session'; }, 5000); return; }
-    b.dataset.sure = ''; b.textContent = 'New session'; stop(); live = { session: newId(), seen: [], arrivals: [], names: {} }; store.set('ty20.live', live); state = fresh(); openTeam = -1; save(); listen(true); teamsView(); };
+    b.dataset.sure = ''; b.textContent = 'New session'; stop(); live = { session: newId(), seen: [], arrivals: [], names: {}, quiz: {} }; store.set('ty20.live', live); state = fresh(); openTeam = -1; save(); listen(true); teamsView(); };
 
   // ---------- the phone page ----------
   let J = null;
@@ -2999,6 +3096,47 @@ if (typeof document !== 'undefined') (function () {
     btn.disabled = false; btn.textContent = 'Send again';
     if (ok) { $('jMsg').innerHTML = '<span class="muted">Sent at ' + clock(Date.now()) + '. You can change answers and send again.</span>'; $('jDoneText').textContent = team.name + ' is on the big screen. Sent at ' + clock(Date.now()) + '.'; $('jDoneCode').textContent = code; $('jDone').hidden = false; }
     else $('jMsg').innerHTML = '<span class="bad">Could not send. Check the internet and press Send again, or read this code to the leader:</span><code>' + esc(code) + '</code>'; };
+
+  // ---------- the warm-up quiz: leader screen ----------
+  const quizUrl = () => location.href.split(/[?#]/)[0] + '#quiz=' + live.session, QK = Object.keys(QDIMS);
+  const bars = sc => QK.map(k => '<div class="meter"><span>' + QDIMS[k] + '</span><div><i style="width:' + sc[k] + '%"></i></div><span class="num">' + Math.round(sc[k]) + '</span></div>').join('');
+  const riskClass = l => l === 'Risk taker' ? 'risk' : l === 'Careful' ? 'careful' : '';
+  function quizView() { if (!live) return; const url = quizUrl();
+    if ($('quizUrl').textContent !== url) { $('quizUrl').textContent = url; try { $('qqrBox').innerHTML = qrSvg(url); } catch (e) {} }
+    const people = Object.entries(live.quiz).map(([key, p]) => ({ key, ...p, r: quizResult(p.ans) })), n = people.length, sort = $('quizSort').value;
+    people.sort((a, b) => sort === 'at' ? a.at - b.at : sort === 'name' ? a.name.localeCompare(b.name) : sort === 'risk' ? b.r.risk - a.r.risk : b.r.scores[sort] - a.r.scores[sort]);
+    $('quizCount').innerHTML = '<span class="dot' + (linked ? ' on' : '') + '"></span>' + (n ? '<b>' + n + (n === 1 ? ' person has' : ' people have') + ' answered.</b>' : linked ? 'Listening for answers.' : 'Not connected yet.');
+    $('quizEmpty').hidden = n > 0; $('quizGroup').hidden = $('quizBar').hidden = n === 0;
+    if (n) { const avg = Object.fromEntries(QK.map(k => [k, people.reduce((t, p) => t + p.r.scores[k], 0) / n])), styles = {}; people.forEach(p => styles[p.r.style] = (styles[p.r.style] || 0) + 1);
+      $('quizAvg').innerHTML = bars(avg); $('quizStyles').innerHTML = Object.entries(styles).sort((a, b) => b[1] - a[1]).map(([name, c]) => '<span class="pill">' + c + ' × ' + esc(name) + '</span>').join('');
+      $('quizRisk').innerHTML = people.slice().sort((a, b) => b.r.risk - a.r.risk).map(p => '<div class="rrow ' + riskClass(p.r.riskLabel) + '"><span>' + esc(p.name) + '</span><div><i style="width:' + Math.max(3, p.r.risk) + '%"></i></div><span>' + p.r.riskLabel + '</span></div>').join(''); }
+    $('quizPeople').innerHTML = people.map(p => '<div class="card person"><button class="x" data-rmq="' + esc(p.key) + '" aria-label="Remove ' + esc(p.name) + '">×</button><h3>' + esc(p.name) + '</h3><span class="pill">' + esc(p.r.style) + '</span><span class="pill ' + riskClass(p.r.riskLabel) + '">' + p.r.riskLabel + '</span>' + bars(p.r.scores) + '<p class="muted small" style="margin:8px 0 0">' + esc(p.r.text) + '</p></div>').join(''); }
+  $('quizSort').onchange = quizView;
+  $('quizPeople').addEventListener('click', e => { const b = e.target.closest('button[data-rmq]'); if (!b) return; delete live.quiz[b.dataset.rmq]; store.set('ty20.live', live); quizView(); });
+  $('copyQuiz').onclick = async () => { try { await navigator.clipboard.writeText(quizUrl()); $('copyQuizMsg').textContent = 'Copied.'; } catch (e) { $('copyQuizMsg').textContent = 'Select the link and copy it by hand.'; } };
+  $('bigQuizQr').onclick = $('qqrBox').onclick = () => showQr(true, true);
+
+  // ---------- the warm-up quiz: phone page ----------
+  let Z = null; const ZCOL = ['s-life', 's-shares', 's-rules', 's-moments'];
+  function quizMe(session) { if (!Z || Z.session !== session) { const saved = store.get('ty20.quizme.' + session); Z = { session, d: saved && typeof saved.ans === 'string' ? saved : { name: '', ans: '', key: 'q' + newId(), done: false }, n: 0 }; }
+    $('qzName').value = Z.d.name; $('qzJoin').href = '#join=' + session; if (Z.d.done && quizValid(Z.d.ans)) zResult(false); else zShow('qzIntro'); }
+  const zShow = id => ['qzIntro', 'qzAsk', 'qzResult'].forEach(x => $(x).hidden = x !== id), zSave = () => store.set('ty20.quizme.' + Z.session, Z.d);
+  function zAsk() { const x = QUIZ[Z.n], cur = Z.d.ans[Z.n]; zShow('qzAsk'); $('qzProg').style.width = (Z.n / QUIZ.length * 100) + '%'; $('qzPrev').hidden = Z.n === 0;
+    $('qzCard').innerHTML = '<div class="qzcard ' + ZCOL[Z.n % 4] + '"><header><small>Question ' + (Z.n + 1) + ' of ' + QUIZ.length + '</small><h2>' + esc(x.q) + '</h2></header><div class="opts">' + x.o.map((o, i) => '<button class="jo" data-a="' + 'ABCDE'[i] + '" aria-pressed="' + (cur === 'ABCDE'[i]) + '"><span>' + esc(o[0]) + '</span></button>').join('') + '</div></div>'; scrollTo({ top: 0 }); }
+  $('qzStart').onclick = () => { const name = $('qzName').value.trim(); if (!name) { $('qzIntroMsg').textContent = 'Type your name first.'; $('qzName').focus(); return; } $('qzIntroMsg').textContent = ''; Z.d.name = name.slice(0, 24); Z.n = Math.min(Z.d.ans.length, QUIZ.length - 1); zSave(); zAsk(); };
+  $('qzPrev').onclick = () => { if (Z.n > 0) { Z.n--; zAsk(); } };
+  $('qzCard').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b) return; const a = Z.d.ans.split(''); a[Z.n] = b.dataset.a; Z.d.ans = a.join(''); zSave(); b.setAttribute('aria-pressed', 'true');
+    setTimeout(() => { if (Z.n < QUIZ.length - 1) { Z.n++; zAsk(); } else if (quizValid(Z.d.ans)) zResult(true); }, 180); });
+  $('qzAgain').onclick = () => { Z.d.ans = ''; Z.d.done = false; Z.n = 0; zSave(); zAsk(); };
+  async function zResult(send) { const r = quizResult(Z.d.ans); Z.d.done = true; zSave(); zShow('qzResult'); scrollTo({ top: 0 });
+    $('qzWho').textContent = Z.d.name + ', you are'; $('qzStyle').textContent = r.style; $('qzText').textContent = r.text;
+    $('qzBars').innerHTML = QK.map(k => '<div class="meter"><span>' + QDIMS[k] + '</span><div><i style="width:0%" data-w="' + r.scores[k] + '"></i></div><span class="num" data-to="' + r.scores[k] + '">0</span></div>').join('');
+    $('qzRiskTitle').textContent = r.riskLabel; $('qzRiskText').textContent = r.riskText; $('qzRiskDot').style.left = '0%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { $('qzBars').querySelectorAll('i').forEach(el => el.style.width = el.dataset.w + '%'); $('qzRiskDot').style.left = r.risk + '%'; }));   // bars grow and numbers count instead of jumping
+    $('qzBars').querySelectorAll('[data-to]').forEach((el, n) => countUp(el, +el.dataset.to, 800, n * 80));
+    if (!send) return; $('qzSent').textContent = 'Sending your result to the big screen...'; let ok = false;
+    try { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000); const res = await fetch(gameUrl(Z.session) + '/' + Z.d.key + '.json', { method: 'PUT', body: JSON.stringify({ code: 'Q:' + Z.d.ans + ' ' + Z.d.name, at: { '.sv': 'timestamp' } }), signal: ctl.signal }); clearTimeout(t); ok = res.ok; } catch (e) {}
+    $('qzSent').textContent = ok ? 'Your result is on the big screen.' : 'Could not send your result. Show this screen to the leader, or press Answer again when you are online.'; }
 
   const valid = d => d && Array.isArray(d.teams) && d.teams.length >= 1 && d.teams.length <= MAXT && d.teams[0].home && Array.isArray(d.prog) && d.prog.length === d.teams.length;
   function start(d) { const local = store.get('ty20.state'); if (valid(d)) state = d; else if (valid(local)) state = local; route(); }
