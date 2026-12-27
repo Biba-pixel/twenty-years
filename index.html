@@ -103,8 +103,8 @@ body.phone .top{display:none}body.phone .wrap{max-width:600px;padding-bottom:150
 <body>
 <div class="wrap">
 <div class="top">
-  <div><h1>Twenty years: the value of investing</h1><div class="muted">A risk quiz for each person, a team race through twenty years, then 10,000 each to invest alone.</div></div>
-  <nav aria-label="Steps"><a href="#quiz" data-v="quiz">1. Quiz</a><a href="#teams" data-v="teams">2. Teams</a><a href="#run" data-v="run">3. The race</a><a href="#solo" data-v="solo">4. 10,000 each</a></nav>
+  <div><h1>Twenty years: the value of investing</h1><div class="muted">One session, four phases.</div></div>
+  <nav aria-label="Phases"><a href="#quiz" data-v="quiz">Phase 1</a><a href="#teams" data-v="teams">Phase 2</a><a href="#run" data-v="run">Phase 3</a><a href="#solo" data-v="solo">Phase 4</a></nav>
 </div>
 
 <section id="quiz" class="view">
@@ -117,7 +117,7 @@ body.phone .top{display:none}body.phone .wrap{max-width:600px;padding-bottom:150
    <div id="quizCount" role="status"></div></div></div></div>
  <div id="quizEmpty" class="card" style="margin-top:12px"><span class="muted">Nobody has answered yet. Results appear here as people finish.</span></div>
  <div id="quizGroup" class="card" style="margin-top:12px" hidden><h3>From careful to risk taker</h3><div id="quizStyles"></div><div id="quizRisk"></div></div>
- <div class="bar" id="quizBar" hidden><h3>Everyone</h3><span style="flex:1"></span><a class="go" href="#teams">Next: the teams</a></div>
+ <div class="bar" id="quizBar" hidden><h3>Everyone</h3><span style="flex:1"></span><a class="go" href="#teams">Next: phase 2</a></div>
  <div id="quizPeople" class="qgrid"></div>
 </section>
 
@@ -131,7 +131,7 @@ body.phone .top{display:none}body.phone .wrap{max-width:600px;padding-bottom:150
    <div id="liveStatus" class="small" role="status"></div></div></div></div>
  <div class="bar"><h3>Teams</h3><span id="exTag" class="tag">Example teams: the first team to join replaces them</span></div>
  <div id="teamList"></div>
- <div class="bar"><button id="addBtn">Add a team by hand</button><button id="exampleBtn">Back to the example teams</button><span id="teamsMsg" class="bad" role="status"></span><span style="flex:1"></span><a class="go" href="#run">Go to the race</a></div>
+ <div class="bar"><button id="addBtn">Add a team by hand</button><button id="exampleBtn">Back to the example teams</button><span id="teamsMsg" class="bad" role="status"></span><span style="flex:1"></span><a class="go" href="#run">Next: phase 3</a></div>
  <details class="card"><summary><b>How the game counts</b></summary><p class="muted">Every team is the same person: 20 years old, 1,000 a month, 700 of it in bills. The 300 left over grows 3% a year with the salary. Money put aside goes to cash (0% a year), a savings account (3%) or investments, which follow the same fixed sequence of good and bad years for everyone and average about 7% a year. Five events are asked live: a coin that "cannot lose" (it loses 90%), a market crash of 30%, a 3,000 bill while markets are still down (selling investments in a hurry costs 10%, a credit card costs 18% a year), a 5,000 bonus, and a second fall of 20%. An answer takes effect the year after it is given. A team that does not answer gets the do-nothing option. All the numbers are invented to make the choices visible; they are not a forecast and not advice.</p></details>
 </section>
 
@@ -2767,7 +2767,7 @@ if (typeof document !== 'undefined') (function () {
     if (Y >= 20) { const done = state.future && disp >= 39.99, cols = r => '<td class="num">' + money(r.paid) + '</td><td class="num">' + money(r.earned) + '</td><td class="num">' + money(r.fun) + '</td>';
       fin.innerHTML = '<h2>' + (done ? 'At 60' : 'At 40') + '</h2><div style="overflow-x:auto"><table><tr><th>Team</th><th>Net worth at 40</th>' + (done ? '<th>Net worth at 60</th>' : '') + '<th>Put aside</th><th>Earned by the money</th><th>Enjoyed along the way</th></tr>' +
         S.map((r, i) => [r, i]).sort((a, b) => b[0][done ? 40 : 20].net - a[0][done ? 40 : 20].net).map(([r, i]) => '<tr><td><span class="chip" style="--c:var(' + COLORS[i] + ')"></span> <b>' + esc(state.teams[i].name) + '</b><div class="muted small">' + esc(planText(state.teams[i])) + '</div></td><td class="num"><b>' + money(r[20].net) + '</b></td>' + (done ? '<td class="num"><b>' + money(r[40].net) + '</b></td>' : '') + cols(r[done ? 40 : 20]) + '</tr>').join('') + '</table></div>' +
-        '<div class="bar">' + (state.future ? '' : '<button class="primary" data-ff="1" style="font-size:18px;padding:10px 22px">Fast forward to age 60</button><span class="muted">Same plans, twenty more years.</span>') + '<span style="flex:1"></span><a class="go" href="#solo">Next: 10,000 each</a></div>'; }
+        '<div class="bar">' + (state.future ? '' : '<button class="primary" data-ff="1" style="font-size:18px;padding:10px 22px">Fast forward to age 60</button><span class="muted">Same plans, twenty more years.</span>') + '<span style="flex:1"></span><a class="go" href="#solo">Next: phase 4</a></div>'; }
     $('years').innerHTML = Y ? Array.from({ length: Y }, (_, k) => Y - k).map(y => '<div class="yr"><div><b>Age ' + (20 + y) + '</b><div class="muted small">investments ' + (S[0][y].ret > 0 ? '+' : '') + S[0][y].ret + '%</div></div><div>' + (S.map((r, i) => r[y].notes.length ? '<div><span class="chip" style="--c:var(' + COLORS[i] + ')"></span> <b>' + esc(state.teams[i].name) + ':</b> ' + esc(r[y].notes.join(' ')) + '</div>' : '').join('') || '<span class="muted">A quiet year.</span>') + '</div></div>').join('') : '<span class="muted">Nothing yet.</span>'; }
   function paint() { const cv = $('chart'), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W || !S.length) return;
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
